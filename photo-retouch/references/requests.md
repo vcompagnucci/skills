@@ -1,12 +1,12 @@
 # Named operations
 
-Read this when someone asks by name for an operation built and approved in the two projects ("do the under-eyes like we did", "sacá las pelusas"). Find it by its words. Paths are a project copied from `templates/pipeline/` (Profile styles: `templates/portrait-qa/`). The rules stay in the reference each entry points to. Sheet paths are where the template writes them; flatten them into `proceso/` (SKILL.md > Where things go).
+For a request that names an operation built and approved in the two projects ("do the under-eyes like we did", "sacá las pelusas"). Find it by its words. Paths are a project copied from `templates/pipeline/` (Profile styles: `templates/portrait-qa/`). The rules live in the reference each entry points to. Sheet paths are where the template writes them, flattened into `proceso/` (SKILL.md > Where things go).
 
 **Approved values come in three kinds.** Keep them apart:
 
-- **Approved constant:** the value in the code is the one the photographer approved. It changes only on a new complaint ([practices.md](practices.md) > Shared machine).
+- **Approved constant:** the value in the code is the one the photographer approved. It changes only on a new complaint ([practices.md](practices.md) > Approved values).
 - **Per session:** the value in the code is project 2's session. Set it for this session ([templates/README.md](../templates/README.md) > How to start, step 3).
-- **Per photo:** a hand decision in `recipe/photos.py`, with no default. The `PHOTO_A` values are made up; never cite them.
+- **Per photo:** a hand decision in `recipe/photos.py`, with no default. The `PHOTO_A` values are made up, so cite only this project's.
 
 **Steps**, as SKILL.md > Which branch > A change to an existing project routes them:
 
