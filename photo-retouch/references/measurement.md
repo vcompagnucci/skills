@@ -1,24 +1,24 @@
 # Measuring a reference
 
-- **Research and cite every number** (references in SKILL.md step 4, looks, "best practices"); the agent's taste is not the source. Looks come from published recipes with their numbers: an invented batch recolored or flattened the wall; the photographer called them horrible.
+- **Research and cite every number** (references in SKILL.md step 4, looks, "best practices"). The source is published work, never the agent's taste. Looks come from published recipes with their numbers. An invented batch recolored or flattened the wall, and the photographer called them horrible.
 - **The same code measures the reference and the edit**, on the same crop at the same face width, one above the other. The photographer rejected eyeballed looks.
 - **Skin color by brightness band** (shadow, mid, light) as a*, b*, C* and hue. Real skin is redder in shadow and yellower in light, and a single average hid wrong shadows.
 - **Face shadow is measured on skin only.** An ellipse picks up glasses and hair: it read 28 against 47 L* on one portrait.
-- **A small reference shows no fine detail:** compare local contrast only in the bands it can show; never copy its softness, which blurs the photo. A ~400 px avatar has no fine bands; matching them removes the subject's skin texture.
+- **A small reference shows no fine detail.** Compare local contrast only in the bands it can show, and keep the photo's own sharpness. A ~400 px avatar has no fine bands, and matching them removed the subject's skin texture.
 
 ## Finding references
 
-Read this at SKILL.md step 4 when the photographer names a brand or page, or gave fewer than three references. Find published photos of the same kind and subject (a team page, a press portrait, a pet on a beach, a product) by photographers or brands known for photo craft: press kits, newsrooms, photographers' portfolios and editorial sites, at the highest resolution offered. A brand or page the photographer names counts as their reference: import its photos, from its press kit when it has one.
+SKILL.md step 4 reads this when the photographer names a brand or page, or gave fewer than three references. Find published photos of the same kind and subject (a team page, a press portrait, a pet on a beach, a product) by photographers or brands known for photo craft: press kits, newsrooms, photographers' portfolios and editorial sites, at the highest resolution offered. A brand or page the photographer names counts as their reference, so import its photos, from its press kit when it has one.
 
 ## Building a style
 
-- **A style is global light settings plus background-only ones; temperature and tint stay off people.** Global tints turned black shirts brown and tanned the skin.
-- **From a reference take the background and direction, never its light.** Copying its light clipped 12–16 % of the frame and looked washed out or muddy ("no es poner el filtro y ya"). Exposure and blacks are then fitted per photo (`tools/look_fit.py`).
+- **A style is global light settings plus background-only ones, with temperature and tint on the background only.** Global tints turned black shirts brown and tanned the skin.
+- **From a reference take the background and the direction of light; fit the light itself per photo.** Copying its light clipped 12–16 % of the frame and looked washed out or muddy ("no es poner el filtro y ya"). Exposure and blacks are then fitted per photo (`tools/look_fit.py`).
 - **Match skin histograms with the slope capped at 2.5** (`recipe/exacta.py`). Uncapped, it matched exactly and left dark islands. The 3.0 of `MAX_SLOPE` in `portrait-qa/recipe/tone.py` caps fitted tone curves, a different operation.
 
 ## Tolerances
 
-The exit of step 5. Each comes from a correction or a measured failure.
+The exit of step 5. Each row comes from a correction or a measured failure.
 
 | What | Tolerance | Tool |
 |---|---|---|
