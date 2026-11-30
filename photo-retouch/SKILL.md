@@ -25,7 +25,7 @@ Each rule came from one of the photographer's corrections and keeps its reason b
 
 The photographer reads the images, not the process (2026-10-15). Every word of method is time and usage they pay for and skip. Read [references/speed.md](references/speed.md) > Agent time before reading any image or starting a subagent.
 
-- **A reply is the result in 1–3 lines** plus the file to look at in `editadas/`. Method, measurements and attempts go in only when they ask why or what was touched.
+- **A reply is the result in 1–3 lines** plus the file to look at in `editadas/`. Method, measurements, step lists and attempts go in only when they ask why or what was touched.
 - **Process images are theirs to browse** in Finder's gallery. Name the folder in the reply, without opening or describing the images.
 - **Ask only for their decisions:** the brief (step 0), taste, which reference or version wins, touching an approved master, the delivery folder, the neutral to white-balance from, installing the guard hook, and stopping one of their processes. Decide and do everything else.
 

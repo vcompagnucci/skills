@@ -1,6 +1,6 @@
 # Editor
 
-Optional. Build one when the photographer asks to review, tweak or export the edits themselves. Start from the working editor in [templates/pipeline/](../templates/README.md) and change it.
+Optional. Build one only when the photographer asks to review, tweak or export the edits themselves. Start from the working editor in [templates/pipeline/](../templates/README.md) and change it.
 
 ## What it is
 
@@ -43,7 +43,7 @@ Every action the page offers has a call, so an agent can do whatever the photogr
 |---|---|
 | Read versions | `GET /api/versions` |
 | Save, rename, delete or copy a version | `GET /api/versions`, change the photo's `state`, `POST /api/versions` with `{"photo", "state"}` (JSON), once per photo. Back up `editadas/versiones.json` first. |
-| Export, with Format, Size, Crop, Flip (`"flip": true`) and Shape (`"shape": "circle"`) | `POST /api/prepare`, then `GET /api/file/<id>`. The body is the one `tools/export_check.py` sends. |
+| Export, with Format, Size, Crop, Flip (`"flip": true`) and Shape (`"shape": "circle"`) | `POST /api/prepare` (JSON), then `GET /api/file/<id>`. The body is the one `tools/export_check.py` sends. |
 | Import a photo | `POST /api/import?name=<file>` with the bytes as `application/octet-stream`; progress at `GET /api/imports` |
 | Seed styles and looks as versions | `recipe/styles.py <photo> --seed`, `recipe/styles.py --seed-looks [--update]` |
 | Start the panel at the master | `recipe/equivalents.py [photo ...]`, then reload the page |
