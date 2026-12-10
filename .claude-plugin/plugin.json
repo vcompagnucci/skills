@@ -7,5 +7,6 @@
     "url": "https://github.com/vcompagnucci"
   },
   "repository": "https://github.com/vcompagnucci/skills",
+  "license": "MIT",
   "keywords": ["agents", "evals", "security", "system-prompts", "apple-hig", "photo-retouch"]
 }
