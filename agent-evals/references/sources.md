@@ -1,6 +1,6 @@
 # Sources and licenses
 
-Checked on 2026-11-01, and on 2026-10-15 for cartwheel-homeworks, the claude-api eval guides, and ADK's evaluate docs; the deep pass of 2026-10-05 is in sources-deep-pass.md. Where two sources disagreed on the same question, I kept the most recent position and removed the older one. Where dates didn't settle it, Anthropic and OpenAI won over other sources.
+Checked on 2026-11-01, and on 2026-10-15 for cartwheel-homeworks and the claude-api eval guides; the deep pass of 2026-10-05 is in sources-deep-pass.md. Where two sources disagreed on the same question, I kept the most recent position and removed the older one. Where dates didn't settle it, Anthropic and OpenAI won over other sources.
 
 ## Adapted with attribution (Apache-2.0)
 
