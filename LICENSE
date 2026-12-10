@@ -19,18 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Third-party code and adapted text
-
-The MIT license above covers this repository except for the two items below,
-which keep their own licenses.
-
-- skills/photo-retouch/templates/portrait-qa/tools/film_grain/ is licensed
-  GPL-3.0-or-later (film grain rendering by Alasdair Newson, Noura Faraj, Bruno
-  Galerne and Julie Delon). Its license text is in
-  skills/photo-retouch/templates/portrait-qa/tools/film_grain/COPYING.
-- skills/agent-evals adapts and condenses ai-evals-course/evals-skills by Shreya
-  Shankar and Hamel Husain (https://github.com/ai-evals-course/evals-skills,
-  commit 80d5f7b), which is licensed under the Apache License 2.0. This is not
-  the original and it has been changed. The license text is in
-  LICENSES/Apache-2.0.txt. The upstream repository ships no NOTICE file.

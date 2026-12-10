@@ -32,3 +32,9 @@ Plugin skills are namespaced, so you call them as `/vcompagnucci:agent-evals`, `
 ## Photos
 
 - **[photo-retouch](./skills/photo-retouch/SKILL.md).** Retouching RAW portraits with classical tools, measured against the camera original, plus an optional local editor to review and export them. Working code included.
+
+## License
+
+MIT, see [LICENSE](./LICENSE).
+
+Two parts keep their own licenses: see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
