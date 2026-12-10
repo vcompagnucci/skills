@@ -1,0 +1,15 @@
+{
+  "name": "vcompagnucci",
+  "description": "Vito Compagnucci's skills for building agents and interfaces.",
+  "owner": {
+    "name": "Vito Compagnucci",
+    "url": "https://github.com/vcompagnucci"
+  },
+  "plugins": [
+    {
+      "name": "vcompagnucci",
+      "source": "./",
+      "description": "Skills for building agents and interfaces."
+    }
+  ]
+}

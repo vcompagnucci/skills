@@ -3,3 +3,5 @@ node_modules/
 .venv/
 .ruff_cache/
 .claude/worktrees/
+__pycache__/
+*.pyc

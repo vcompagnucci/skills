@@ -1,0 +1,11 @@
+{
+  "name": "vcompagnucci",
+  "description": "Skills for building agents and interfaces.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Vito Compagnucci",
+    "url": "https://github.com/vcompagnucci"
+  },
+  "repository": "https://github.com/vcompagnucci/skills",
+  "keywords": ["agents", "evals", "security", "system-prompts", "apple-hig", "photo-retouch"]
+}

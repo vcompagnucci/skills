@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The repo's checks, side by side: ruff and ty for the Python, oxlint and oxfmt for the JavaScript. Exit 1 if any fails.
-#   bash .claude/check.sh           every tracked file (what CI runs)
-#   bash .claude/check.sh FILE...   only these files, as paths from the repo root
+#   bash .claude/check.sh           every tracked file (what CI runs), and the skills lint (.claude/lint_skills.py)
+#   bash .claude/check.sh FILE...   only these files, as paths from the repo root; no skills lint, which needs the whole tree
 # Needs the tools installed first: `uv sync --frozen && bun install --frozen-lockfile` (their versions are pinned in
 # pyproject.toml, package.json and the two lock files). The steps run through .claude/run_steps.py, which fails a step
 # that goes over CHECK_STEP_BUDGET_SECONDS and the whole run over CHECK_BUDGET_SECONDS, and names it.
@@ -28,8 +28,8 @@ for f in ${files[@]+"${files[@]}"}; do
     */vendor/*) ;;  # third-party code, copied in as it was published
     *.py) python+=("$f")
       case $f in
-        photo-retouch/templates/pipeline/*) pipeline+=("$f") ;;
-        photo-retouch/templates/portrait-qa/*) portrait+=("$f") ;;
+        skills/photo-retouch/templates/pipeline/*) pipeline+=("$f") ;;
+        skills/photo-retouch/templates/portrait-qa/*) portrait+=("$f") ;;
         *) scripts+=("$f") ;;
       esac ;;
     *.js | *.mjs) js+=("$f") ;;
@@ -44,7 +44,7 @@ if [ ${#python[@]} -gt 0 ]; then
   steps+=("ruff check::$(line "$ruff" check --no-cache --output-format concise "${python[@]}")")
   steps+=("ruff format::$(line "$ruff" format --check --no-cache "${python[@]}")")
 fi
-templates=photo-retouch/templates
+templates=skills/photo-retouch/templates
 if [ ${#pipeline[@]} -gt 0 ]; then
   steps+=("ty pipeline::$(line "$ty" check --error-on-warning --output-format concise --extra-search-path "$templates/pipeline/recipe" "${pipeline[@]}")")
 fi
@@ -57,6 +57,11 @@ fi
 if [ ${#js[@]} -gt 0 ]; then
   steps+=("oxlint::$(line "$oxlint" --deny-warnings "${js[@]}")")
   steps+=("oxfmt::$(line "$oxfmt" --check "${js[@]}")")
+fi
+
+# The skills lint reads SKILL.md files, the README and evals/triggers.json, which a run on a few files does not have.
+if [ $# -eq 0 ]; then
+  steps+=("skills lint::$(line python3 -I .claude/lint_skills.py)")
 fi
 
 if [ ${#steps[@]} -eq 0 ]; then
