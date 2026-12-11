@@ -26,6 +26,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from PIL import ImageFont
+
 PIPELINE = Path(__file__).resolve().parent.parent
 SKIPPED = (
     "equivalents_check.check_fit (about 30 s)",
@@ -42,7 +44,21 @@ def stage(project: Path) -> None:
         shutil.copytree(PIPELINE / folder, project / folder, ignore=ignore)
 
 
+def builtin_font_when_missing() -> None:
+    """The contact sheets draw with a macOS system font (/System/Library/Fonts/Helvetica.ttc). Where the file is not there,
+    as on CI's Linux, they get Pillow's built-in font: a sheet is checked for being written, not for how its text looks."""
+    truetype = ImageFont.truetype
+
+    def fallback(font, size=10, *args, **kwargs):  # noqa: ANN001, ANN002, ANN003, ANN202
+        if isinstance(font, str) and not Path(font).exists():
+            return ImageFont.load_default(size)
+        return truetype(font, size, *args, **kwargs)
+
+    ImageFont.truetype = fallback
+
+
 def main() -> int:
+    builtin_font_when_missing()
     with tempfile.TemporaryDirectory(prefix="pipeline-offline-") as temp:
         project = Path(temp)
         stage(project)
