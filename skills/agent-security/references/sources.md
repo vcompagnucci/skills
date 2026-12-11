@@ -1,6 +1,6 @@
 # Sources
 
-321 sources read in full, 312 on 2026-10-06, 4 on 2026-10-15 and 5 on 2026-11-01: 98 from Anthropic (docs, engineering and research posts, the constitution, system cards from Opus 4.5 to Opus 5.5 and Sonnet 5.5, threat reports), 78 from OpenAI (docs, the Model Spec, the Guardrails library, the Agents SDK, cookbooks, system cards from Operator to GPT-6.1 Sol), 26 from Cognition (Devin and Windsurf docs, blog posts, release notes) and 119 from labs, standards bodies, support vendors, security researchers and incident reports, dated 2023-02-23 to 2026-10-29. Every one is listed by slug in `article-index.md`.
+336 sources read in full, 312 on 2026-10-06, 4 on 2026-10-15, 5 on 2026-11-01 and 15 on 2026-12-11: 98 from Anthropic (docs, engineering and research posts, the constitution, system cards from Opus 4.5 to Opus 5.5 and Sonnet 5.5, threat reports), 88 from OpenAI (docs, the Model Spec, the Guardrails library, the Agents SDK, cookbooks, system cards from Operator to GPT-6.1 Sol), 30 from Cognition (Devin and Windsurf docs, blog posts, release notes) and 120 from labs, standards bodies, support vendors, security researchers and incident reports, dated 2023-02-23 to 2026-12-11. Every one is listed by slug in `article-index.md`.
 
 ## How the claims were chosen
 
@@ -16,14 +16,14 @@ The updater checks these on the 1st and 15th of each month and opens a PR when s
 
 | Source | Last checked |
 |---|---|
-| OpenAI Model Spec (`openai/model_spec`) | `7ab1b124b10b` |
-| OpenAI Guardrails (`openai/openai-guardrails-python`) | `9575efb7158d` |
+| OpenAI Model Spec (`openai/model_spec`) | `38fe813406f7` |
+| OpenAI Guardrails (`openai/openai-guardrails-python`) | `a59355304d1a` |
 | AgentDojo (`ethz-spylab/agentdojo`) | `089ed468cf3e` |
-| Simon Willison, prompt-injection tag | 2026-11-01 |
-| Embrace The Red (Johann Rehberger) | 2026-11-01 |
-| OpenAI news, security and safety posts | 2026-11-01 |
-| Anthropic news, research and engineering, security posts | 2026-11-01 |
-| Cognition blog (Devin, Windsurf) | 2026-11-01 |
+| Simon Willison, prompt-injection tag | 2026-12-11 |
+| Embrace The Red (Johann Rehberger) | 2026-12-11 |
+| OpenAI news, security and safety posts | 2026-12-11 |
+| Anthropic news, research and engineering, security posts | 2026-12-11 |
+| Cognition blog (Devin, Windsurf) | 2026-12-11 |
 
 ## Use of the sources
 
