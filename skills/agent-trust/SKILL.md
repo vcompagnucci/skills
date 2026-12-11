@@ -77,7 +77,7 @@ Once an agent works at volume, review becomes **sampling**. You still taste the 
 - Each day, scrutinize a sample of what the agent did, or have another agent scan every result for shortcuts and regressions.
 - When the same mistake shows up across runs, fix the environment (step 2) instead of the one run. A one-off needs nothing.
 - Revert, correct, add the check. Keep the environment in a state you'd be happy to see copied, because the agent copies it.
-- Irreversible actions keep a person. Her pstack rule: "Always pause for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages." For a support agent, whose job is replying, this skill reads that as its one-way actions (a refund, a closed account, a deleted record). Where a result verifies, she says a one-way door can become a two-way door, which is how a gate comes off.
+- Irreversible actions keep a person. Her pstack rule: "Always pause for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages." For a support agent every reply is a customer message, so replies are gated too, and so are refunds, closed accounts and deleted records. Her 10-03 remark is that where a result verifies, a one-way door can become a two-way door. This skill applies it to replies (her rule does not say this): the gate starts as a person approving drafts, and moves to sampling once replies verify.
 
 Sources: "Loops, autonomy and review".
 
