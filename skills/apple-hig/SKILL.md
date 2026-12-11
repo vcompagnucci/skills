@@ -1,6 +1,6 @@
 ---
 name: apple-hig
-description: "Apple's Human Interface Guidelines (HIG) for iPhone, iPad and Mac apps. Use for any iOS, iPadOS or macOS interface question: designing or reviewing a screen, how a component should look or behave, a size or spec, or what Apple or the HIG says, including for Apple-style web."
+description: "Apple's Human Interface Guidelines (HIG) for iPhone, iPad and Mac apps: 119 pages, each rule cited by page. Use for any iOS, iPadOS or macOS interface question: designing or reviewing a screen, how a component should look or behave, a size or spec, what the HIG says, or Apple-style web."
 ---
 
 # Apple HIG
@@ -18,16 +18,15 @@ Done when every claim you attribute to Apple carries its slug, every other claim
 ## Where to look
 
 - **One page or component, or a choice between components.** Grep `references/article-index.md` for each slug and its file, then read that file's section whose heading begins with "Choosing", when it has one, and the section whose heading carries the slug.
-- **A named concept.** Grep `references/glossary.md`, 441 terms with the pages that define them, then open the topic file of the slug it cites when the answer needs more than the definition.
+- **A named concept.** Grep `references/glossary.md`, 440 terms with the pages that define them, then open the topic file of the slug it cites when the answer needs more than the definition.
 - **A number** (a size, contrast ratio, spacing, count or timing). `references/numbers.md`, then the live page for the full table.
 - **A review of a screen or a design.** List every component on it and check each against the section that carries its slug in its topic file, then weigh the whole against each point under "Core ideas" in `references/hig-in-brief.md`. Done when every component has a verdict, each rule it breaks is named with its slug, and every core idea has been weighed.
 - **An app or a flow from scratch.** Follow "Designing an app, in order" in `references/hig-in-brief.md`, opening the topic file below for each step's slugs as the step comes up. Done when every step has a decision with its slug, or a stated reason it doesn't apply.
 - **A topic.** The file below that holds it.
 - **Apple's approach as a whole, or a question across many topics.** `references/hig-in-brief.md`, then the files its points cite.
 - **Apple-style web.** The same files. Carry each principle over, and name every rule that depends on an Apple control or system feature the web lacks.
-- **A page this skill leaves out:** Apple Watch, Apple TV, Vision Pro, CarPlay and the other Apple technologies, Apple Pay, Wallet, In-App Purchase, iCloud, Maps, Siri, App Shortcuts, App Clips, Control Center controls, iMessage apps, Always On. Say the skill leaves it out, find its slug under "Not in this skill (open with the script)" in `references/article-index.md`, read it with the script, and answer from the page.
-- **Apple's fluid motion and gestures from the WWDC talks, translated for the web.** Call the Skill tool with "apple-design".
-- **Anything outside the HIG** (WWDC sessions, developer API docs, the App Store Review Guidelines, web implementation). Say the HIG doesn't cover it, and answer in your own voice, not Apple's.
+- **A page this skill leaves out** (Apple Watch, Apple TV, Vision Pro, and Apple's technologies, services and system integrations like Apple Pay or Siri). Say the skill leaves it out, find its slug under "Not in this skill" in `references/article-index.md`, read it with the script, and answer from the page.
+- **Anything outside the HIG** (WWDC sessions, developer API docs, the App Store Review Guidelines, web implementation). Say the HIG doesn't cover it, and answer in your own voice, not Apple's. For Apple's fluid motion and gestures from WWDC, use the `apple-design` skill if it is installed (it is not part of this plugin), else `references/motion-and-media.md` and `references/inputs.md`.
 
 Topic files:
 
@@ -55,5 +54,4 @@ Topic files:
 - **Apple's numbers and apps over adjectives.** 44x44 pt, 4.5:1, under 15 characters; Mail, Notes, Music, Weather. (`buttons`, `accessibility`, `toolbars`)
 - **Tag platform differences** as **(iOS)**, **(iPadOS)**, **(macOS)**.
 - **State Apple's rules as Apple states them**, the unpopular ones included: no in-app Dark Mode switch, no branded launch screen, no hidden or disabled tabs, each with Apple's reason. (`dark-mode`, `launching`, `tab-bars`)
-- **Every claim you attribute to Apple comes from a reference file or the live page**, never from memory. Label an inference of your own, like why Apple might want something, as yours.
 - **The user's own design decisions and their project's design system win** over the HIG. Say where they part from it.
