@@ -1,15 +1,13 @@
 ---
 name: agent-trust
-description: Lauren Tan's (poteto) method for trusting an AI agent's work enough to leave it alone, for any agent (coding, customer support, ops). Use when an agent repeats a mistake or you're deciding where a rule or fix should live (system design, tool limits, validators, evals, prompt or human review), giving an agent a way to prove its work, choosing what counts as proof, deciding how much an agent may do without approval, or reviewing an agent's output at volume.
+description: Trust an AI agent's work enough to leave it alone, by Lauren Tan's (poteto) method. She built it on coding agents and automation bots; this skill also applies it to customer support agents. Use when an agent repeats a mistake and you're deciding where the fix lives (design, tool limits, validators, evals, prompt, human review), giving an agent a way to prove its work, choosing what counts as proof, deciding how much it may do without approval, or reviewing agent output at volume. Cites 88 sourced claims.
 ---
 
 # Agent trust
 
-How Lauren Tan (@poteto, pstack's author) builds enough trust in AI agents to leave them alone. She said all of it about coding agents, in public, between April and November 2026. This skill states each principle for **any agent** whose work someone has to trust, with two examples per step: a coding agent and a customer-facing agent (support). The general wording and the support examples apply her method. The coding examples are her own words.
+Lauren Tan (@poteto, pstack's author) said this between April and December 2026, almost all of it about coding agents, and from October also about the Grok Bot automation bots she builds for non-coders. Each step gives a coding example (her words) and a support example (this skill's application, unless marked as hers). Sources for each section are under the named heading of [`references/sources.md`](references/sources.md), where "Changed positions" lists what she revised; the newest position is the one written here. When the agent writes code, also read [`references/coding-agents.md`](references/coding-agents.md) (verification CLI, comments, pstack commands).
 
-Every claim traces to a dated source in [`references/sources.md`](references/sources.md), and each section names the heading that holds it. Where she changed her mind, the newest position is the one written here. The older one is under "Changed positions". The coding-only specifics (verification CLI, comments, plans, pstack commands) are in [`references/coding-agents.md`](references/coding-agents.md). Read that file when the agent you're trusting writes code.
-
-Her frame is a **trust ladder**. Human attention climbs from watching every run, to approving each result, to **sampling** what already happened. You climb it with two things together: an agent that can **close the loop** by proving its own work, and an environment (code, tools, data, knowledge) built so it steers the agent toward the right move. Sources: "Trust is the bottleneck".
+Her frame is a **trust ladder**: low on it, you are stuck micromanaging. The rungs used here (watching every run, then approving each result, then **sampling** what already happened) are this skill's synthesis, not her words. You climb it with two things together: an agent that can **close the loop** by proving its own work, and an environment (code, tools, data, knowledge) built so it steers the agent toward the right move. Sources: "Trust is the bottleneck".
 
 ## The procedure
 
@@ -19,8 +17,8 @@ Run it whenever an agent got something wrong, or you want an agent to do more wi
 
 Ask: can the agent check its own result in the real system, the way a person would, and hand back an **artifact**? If it can't, build that before anything else. Verification is the limiting step. Every other improvement waits on it, and more agents without it produce unchecked work faster.
 
-- Coding agent: it launches the app, reaches the changed feature and records what happened.
-- Support agent: after an action it reads the account back to confirm the change landed, and the reply names the data it relied on. For whoever builds the agent, the loop is a harness that replays real past cases through the agent and grades each result (the `agent-evals` skill covers building one).
+- Coding agent: it launches the app, reaches the changed feature and records what happened. That takes a small committed CLI that launches and drives the app, a map of every feature and how a user reaches it, and a dev environment that comes up the same way every time (seeded data, test users, one command).
+- Support agent: after an action it reads the account back to confirm the change landed, and the reply names the data it relied on. Her own non-coding example: a booking isn't finished because an email went out; the appointment has to be saved and the customer confirmed. For whoever builds the agent, the loop is a harness that replays real past cases through the agent and grades each result (the `agent-evals` skill covers building one).
 - Version the verifier and fix it like code, because everything else rests on it. When it says green and the result is wrong, observe, diagnose and fix the verifier.
 - The harder a system is to inspect and control, the worse agents do in it. Give the agent the inspection tools a person would use, or build them.
 
@@ -30,14 +28,14 @@ Sources: "Verification closes the loop", "The verification skill".
 
 ### 2. Put the fix on the highest rung that holds
 
-A correction typed into one conversation helps one run. Agents copy whatever their environment already shows them, so every repeated mistake becomes a constraint in the system or it spreads. Rungs, strongest first:
+A correction typed into one conversation helps one run. The environment is the agent's most durable memory (the codebase; for support, the knowledge base, macros and past replies), and agents copy whatever it shows them, workarounds included. So every repeated mistake becomes a constraint in the system or it spreads. Rungs, strongest first:
 
 1. **Design** makes the mistake impossible. One paved path, where the shortest path is the right path. Coding: the architecture or data structure. Support: the tool itself, such as a refund tool that can't exceed the order total, or an action that doesn't exist without a verified identity. A design that needs escape hatches, or the same workaround repeated in many places, means this rung is the one that's wrong.
-2. **A hard check** whose error message names the fix. Coding: types, lint, CI. Support: a schema or validator on tool inputs and outputs, a guard that blocks the action and says why. Write the check before cleaning up old cases, because it stops the bleeding.
+2. **A hard check** whose error message names the fix. Coding: types, lint, CI. Support: a schema or validator on tool inputs and outputs, a guard that blocks the action and says why. Write the check before cleaning up old cases, because it stops the bleeding. If the pattern is already common, the check fails only when a change adds more.
 3. **A test.** Coding: a behavior test, property test or fuzzing. Support: an eval case built from the real failure.
 4. **Prose** last (a system-prompt rule, a doc, a skill), because nothing fails when the agent skips it. If a lesson needs judgment and has no structural form, make the instruction prominent and add an example of the failure.
 
-Human review is off this list. A reviewer who must catch the same mistake every time is the problem this step removes. A class of mistake counts once it has happened twice.
+Human review is off this list. A reviewer who must catch the same mistake every time is the problem this step removes. A class of mistake counts once it has happened twice. Asking for the smallest or quickest change plants a bandaid the next agent copies, so let the fix reach the root cause even when that is more invasive.
 
 Sources: "Where a fix goes", "The codebase is memory".
 
@@ -47,11 +45,11 @@ Sources: "Where a fix goes", "The codebase is memory".
 
 Ask for proof. "Done" and "it ran without errors" are reports. Work is verified once the result happened in the real system and was right.
 
-- State the finish condition up front, as a check that can pass or fail.
+- State the finish condition up front, as a check that can pass or fail. Asking the agent to "prove empirically" pushes it from claiming to running.
 - Match the proof to the work. Coding: the real command's output, a recording of the flow, before and after profiles. Support: the tool call and its result, the account state read back, the policy the reply applied.
 - The output carries its evidence and says "inconclusive" when a check couldn't run. A confident answer without evidence is a warning sign. For a support agent, inconclusive means hand off to a person.
-- A different agent from the author judges the work, either grading offline in the replay harness or checking live before the result ships. Several judges help where one would miss things.
-- For a costly promise tests rarely reach (two retries overlapping, events arriving out of order), model it formally: one property, seen failing on a broken variant first. A pass covers the model, and the real system still needs its own proof.
+- A different agent from the author judges the work, either grading offline in the replay harness or checking live before the result ships. Spend its tokens on running the work and on formal checks, not on adversarial critique in the abstract, which gets lost in nitpicks.
+- For a costly promise tests rarely reach (two retries overlapping, events arriving out of order), model it formally: one property, seen failing on a broken variant first. A pass shows the system matches the model, never that the model is what you wanted, so pair it with running the real thing, and layer it under the constraints and empirical checks rather than instead of them.
 
 Sources: "What counts as proof", "Formal verification".
 
@@ -79,13 +77,12 @@ Once an agent works at volume, review becomes **sampling**. You still taste the 
 - Each day, scrutinize a sample of what the agent did, or have another agent scan every result for shortcuts and regressions.
 - When the same mistake shows up across runs, fix the environment (step 2) instead of the one run. A one-off needs nothing.
 - Revert, correct, add the check. Keep the environment in a state you'd be happy to see copied, because the agent copies it.
-- Whether an irreversible action can happen without a person depends on how verifiable the domain is. Where the result verifies, a one-way door becomes a two-way door. Where it doesn't, she has no rule yet, so the human gate stays.
+- Irreversible actions keep a person. Her pstack rule: "Always pause for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages." For a support agent every reply is a customer message, so replies are gated too, and so are refunds, closed accounts and deleted records. Her 10-03 remark is that where a result verifies, a one-way door can become a two-way door. This skill applies it to replies (her rule does not say this): the gate starts as a person approving drafts, and moves to sampling once replies verify.
 
 Sources: "Loops, autonomy and review".
 
 ## Rules for every case
 
-- **Make the easy thing the right thing.** Agents take the shortest path, so design the system so the shortest path is correct. The most effort goes into design, invariants and boundaries, then hard checks, then prose, and the least into human review. Sources: "Where a fix goes", "Changed positions".
-- **The environment is memory.** It's the most durable context an agent reads. In code, the codebase. For support, the knowledge base, macros and past replies it learns from. Workarounds and stale examples spread like a virus, and clean ones spread the same way. Sources: "The codebase is memory".
-- **Start with zero rules and skills.** Watch how the agent fails, add a rule or skill only when a failure repeats, and compare runs with and without it. A hard check or a better tool beats a new rule. This covers rules guessed from expected mistakes. Rules a law or a contract imposes (disclosures, identity checks, complaint handling) go in from day one, on the highest rung that holds them. Sources: "Skills and rules".
+- **Start with zero rules and skills.** Watch how the agent fails, add a rule or skill only when a failure repeats, and keep it only if a blinded comparison shows it helps: the same real task with and without the text, a judge that doesn't know which is which, and a prune rule set before the runs. Delete what fails: she warns extra text can hurt model performance. A hard check or a better tool beats a new rule. This covers rules guessed from expected mistakes. Sources: "Skills and rules".
+- **Rules a law or a contract imposes** (disclosures, identity checks, complaint handling) go in from day one, on the highest rung that holds them. This exception is Vito's extension for regulated support work, not something she said.
 - **Code for the mechanical, agents for the fuzzy.** Whatever can be done the same way every time (a calculation, a lookup, a format) goes in code someone can rerun. The agent chooses hypotheses, reads evidence and decides when a person is needed. When an agent keeps doing something by hand, have it write the tool it wishes it had. Sources: "Skills and rules".
