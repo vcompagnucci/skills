@@ -77,12 +77,12 @@ Once an agent works at volume, review becomes **sampling**. You still taste the 
 - Each day, scrutinize a sample of what the agent did, or have another agent scan every result for shortcuts and regressions.
 - When the same mistake shows up across runs, fix the environment (step 2) instead of the one run. A one-off needs nothing.
 - Revert, correct, add the check. Keep the environment in a state you'd be happy to see copied, because the agent copies it.
-- Irreversible actions keep a person. Her pstack rule: "Always pause for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages." Where a result verifies, she says a one-way door can become a two-way door, which is how a gate comes off.
+- Irreversible actions keep a person. Her pstack rule: "Always pause for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages." For a support agent, whose job is replying, this skill reads that as its one-way actions (a refund, a closed account, a deleted record). Where a result verifies, she says a one-way door can become a two-way door, which is how a gate comes off.
 
 Sources: "Loops, autonomy and review".
 
 ## Rules for every case
 
-- **Start with zero rules and skills.** Watch how the agent fails, add a rule or skill only when a failure repeats, and keep it only if a blinded comparison shows it helps: the same real task with and without the text, a judge that doesn't know which is which, and a prune rule set before the runs. Delete what fails, because she found extra text can make an agent worse. A hard check or a better tool beats a new rule. This covers rules guessed from expected mistakes. Sources: "Skills and rules".
+- **Start with zero rules and skills.** Watch how the agent fails, add a rule or skill only when a failure repeats, and keep it only if a blinded comparison shows it helps: the same real task with and without the text, a judge that doesn't know which is which, and a prune rule set before the runs. Delete what fails: she warns extra text can hurt model performance. A hard check or a better tool beats a new rule. This covers rules guessed from expected mistakes. Sources: "Skills and rules".
 - **Rules a law or a contract imposes** (disclosures, identity checks, complaint handling) go in from day one, on the highest rung that holds them. This exception is Vito's extension for regulated support work, not something she said.
 - **Code for the mechanical, agents for the fuzzy.** Whatever can be done the same way every time (a calculation, a lookup, a format) goes in code someone can rerun. The agent chooses hypotheses, reads evidence and decides when a person is needed. When an agent keeps doing something by hand, have it write the tool it wishes it had. Sources: "Skills and rules".
