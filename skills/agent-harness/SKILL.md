@@ -1,6 +1,6 @@
 ---
 name: agent-harness
-description: The harness around an AI agent. Use when choosing to build or buy one (Managed Agents, Agents API, a CX platform or other vertical vendor), or designing its loop and stop conditions, failures and retries, state that lets a run resume after a crash or a pause, versions, models and cost, a person approving, taking over or cancelling, tools, context, the knowledge base and caching, compaction, memory across conversations, or splitting work across agents. Cites 202 linked sources.
+description: The harness around an AI agent. Use when choosing to build or buy one (Managed Agents, Agents API, a CX platform or other vertical vendor), or designing its loop and stop conditions, failures, retries and streams, sessions, webhooks and state that lets a run resume after a crash or a pause, versions, models and cost, a person approving, taking over or cancelling, tools, context, the knowledge base and caching, compaction, memory across conversations, or splitting work across agents. Cites 202 linked sources.
 ---
 
 # Agent harness
@@ -58,4 +58,4 @@ Inside the skill the newest position already won: answer with it. The losing one
 7. **The session log is the source of truth, not the context window.** Keep an append-only log of every message, tool call, result, and approval outside the window, holding exactly what was sent and received, so replaying it rebuilds the same request. Compaction and trimming are views over it, so a bad summary loses nothing permanently, and evals, debugging, and resuming read the same log.
 8. **Version the whole bundle and pin it.** Prompt, model snapshot, effort level, skill versions, tools, the knowledge-base snapshot, harness code, and the exact SDK release ship together and roll back together, and every run, paused or not, finishes on the version it started on. An unpinned agent picks up edits nobody reviewed, including a help-center article someone changed this morning.
 
-A harness design or review is done when you have checked it against all eight rules and named each rule it breaks, with the reference that fixes it.
+A harness design or review is done when you have checked it against all eight rules and named each rule it breaks, with the reference that fixes it. Company material (the procedures, the tool list, the backoffice endpoints) belongs in a private skill.
