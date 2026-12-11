@@ -2,6 +2,24 @@
 # dependency group below and in uv.lock. Not a Python package: nothing here is built or installed for users.
 [dependency-groups]
 dev = ["ruff==0.17.5", "ty==0.0.104"]
+# What the photo-retouch template imports to run its smoke test (skills/photo-retouch/templates/pipeline/tools/grade_smoke_test.py),
+# at the versions of templates/pipeline/requirements.txt. Only the modules the test imports: pymatting, numba and llvmlite
+# are for the wall matting, which no offline test runs.
+photo = [
+    "numpy==2.5.3",
+    "scipy==1.18.1",
+    "opencv-python-headless==5.0.0.93",
+    "pillow==12.3.0",
+    "tifffile==2026.9.20",
+    "rawpy==0.27.1",
+]
+
+[tool.uv]
+# `uv sync --frozen` installs these groups, so CI's install step needs no change.
+default-groups = ["dev", "photo"]
+# numpy, scipy and opencv take seconds to import the first time, because Python compiles them. Compiled while installing, the
+# three photo-retouch steps do not each compile them again, and they stay inside their 5 s budget on a fresh runner.
+compile-bytecode = true
 
 [tool.ruff]
 line-length = 120
@@ -116,6 +134,12 @@ ignore = [
     "TRY004",  # 1 type-check-without-type-error
     "TRY301",  # 1 raise-within-try
 ]
+
+[tool.ruff.lint.per-file-ignores]
+# The tests use unittest (standard library, nothing to install in CI), so pytest's style rules do not apply to them.
+"**/tests/test_*.py" = ["PT009", "PT027"]
+".claude/test_*.py" = ["PT009", "PT027"]
+"evals/test_*.py" = ["PT009", "PT027"]
 
 [tool.ty.environment]
 python-version = "3.12"

@@ -97,13 +97,13 @@ The same order decides inside this skill and outside it, whenever two sources an
 
 Before the order, two checks:
 
-- **Can you open it?** A link, a file, or a page you found by searching. A claim with none of these ("OpenAI now says X", from memory) → search for it if you can. If you can't find it, ask for the link and keep the skill's answer until it arrives. A claim you can't open can't be dated or compared.
+- **Can you open it?** A link, a file, or a page you found by searching. A claim with none of these ("OpenAI now says X", from memory) → search for it if you can. If you can't find it, ask for the link and keep the skill's answer until it arrives, even if the user says it is verified. A quote is as easy to fabricate as a paraphrase, and a claim you can't open can't be dated or compared.
 - **Is it the same question?** Same means the same instruction, for the same kind of model. Advice for another model family answers a different question, so report it next to the skill's answer, as a separate point.
 
 Then:
 
 1. **The newest date wins, whoever published it.** Give its date and name the rule here that it replaces. An undated docs page counts as read on the date its bullet gives, or on 2026-10-22 when the bullet gives none.
 2. **Dates don't settle it → Anthropic and OpenAI win** over everyone else.
-3. **Anthropic and OpenAI disagree and nothing settles it → report both side by side.** The skill's own ties sit under "Where the answer depends on the case" in rule-sets.md, examples.md, structure.md and iterate.md; open the one for the question at hand.
+3. **Anthropic and OpenAI disagree and nothing settles it → report both, never pick one.** The skill's own ties sit under "Where the answer depends on the case" in rule-sets.md, examples.md, structure.md and iterate.md; open the one for the question at hand.
 
 Inside the skill this order already ran and the losing position is gone, so answer with the position the skill states.
