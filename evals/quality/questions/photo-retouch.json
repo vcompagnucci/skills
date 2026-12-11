@@ -1,0 +1,116 @@
+{
+  "skill": "photo-retouch",
+  "questions": [
+    {
+      "id": "photo-01",
+      "question": "I shot a team of four on a grey seamless with flash and everyone has dark circles. Last time I just did one brightening layer under the eyes and it either looked painted on or did nothing. How should I approach the under-eyes this time, how strong should the final result be, and what do I check before I call it done?",
+      "rubric": [
+        "Measures each eye on its own against a smooth surface interpolated through the surrounding skin, instead of one cheek or target number for every eye (skin.md#Skin)",
+        "Corrects with a gain (brightness and color lift) only, so the skin texture stays, and leaves the strip of the lower lid next to the lashes untouched (skin.md#Skin)",
+        "Builds a full-strength correction and delivers it dialed back to about 70 %, not at full strength (skin.md#Skin)",
+        "Checks that the correction's border fades gradually, at most about 0.09 EV between neighbouring pixels, so no line shows where it stops (qa.md#QA gates)",
+        "Treats a smiling face's bag as form and gives it a lighter correction than the neutral faces (requests.md#Under-eyes)"
+      ],
+      "wrong": "Blur or smooth the under-eye area, or apply one uniform brightening amount (for example a single curve or a large EV lift) to every eye.",
+      "source": "references/skin.md#Skin",
+      "origin": "new"
+    },
+    {
+      "id": "photo-02",
+      "question": "Headshot of a woman with a few pimples, a scratch on her chin, lots of freckles and a mole on her cheek. My assistant wants to run Photoshop's generative fill or an AI skin cleaner over the face to save time. What's the right way to clean this skin, and how do I know I didn't overdo it?",
+      "rubric": [
+        "Rejects generative or AI tools writing pixels; every pixel must come from the photo itself through classical tools (inpainting, frequency separation, curves, gains), with detection models allowed only to locate things (SKILL.md#The bar)",
+        "Pimples, red marks and the scratch are healed, while freckles, the mole and scars are kept, and eyes, brows, mouth and nostrils are protected zones (SKILL.md#The bar)",
+        "Makes the inventory by hand at 100 to 200 % zoom, deciding heal or keep for each candidate, rather than trusting automatic blemish detection (SKILL.md#Steps)",
+        "Heals rather than blurs, combining inpainting for tone, a texture patch from even neighbouring skin and frequency-split dodge and burn, because blur reads as plastic skin (skin.md#Skin)",
+        "Verifies that fine skin texture keeps at least 80 % of the unretouched base's energy, and that kept marks stay pixel-identical (SKILL.md#Steps)"
+      ],
+      "wrong": "Use generative fill or an AI skin-smoothing filter, or apply an overall blur or skin-softening pass to the face.",
+      "source": "SKILL.md#The bar",
+      "origin": "new"
+    },
+    {
+      "id": "photo-03",
+      "question": "Studio portraits on grey seamless paper. The backdrop has some yellowish splash stains, a few dust spots and scuffs, the corners fall off darker from the flash, and the client wants the wall a bit lighter overall. The person has dark hair and a black sweater. How do I fix and brighten the wall without ruining the edges around the person?",
+      "rubric": [
+        "Neutralizes color stains by giving each wall pixel the mean wall color of its neighbourhood while keeping its brightness and grain, leaving anything off the wall's brightness (like a loose hair) alone (requests.md#Wall stains)",
+        "Heals small marks like a spot, but lifts larger marks with a soft, lighten-only gain toward a plane fitted around them, and leaves paper seams and long folds (requests.md#Wall marks)",
+        "Evens the flash falloff with one smooth global gain over the whole photo, no mask, capped (about half the falloff, at most ±0.35 EV), so the light on the face doesn't change (requests.md#Wall evening)",
+        "Brightens the wall additively by its share in each pixel, I' = I + (1−α)(g−1)B, instead of multiplying whole pixels, which leaves a light rim on skin and a dark one on hair and clothing (compositing.md#Compositing and edges)",
+        "Gives opaque dark clothing an alpha of exactly 1 and judges edges on the edited render against the same render with the wall unbrightened, at 100 to 200 % at the hair, skin and clothing contours (compositing.md#Compositing and edges)"
+      ],
+      "wrong": "Select the background with a mask and raise it with exposure or curves (a multiplicative brighten), or clone-stamp the stains.",
+      "source": "references/compositing.md#Compositing and edges",
+      "origin": "new"
+    },
+    {
+      "id": "photo-04",
+      "question": "A client sent me one press portrait from a tech company's newsroom (warm beige backdrop, soft light) and said 'make mine look exactly like this'. My plan is to eyeball it, copy its white balance and tone curve as a preset and apply it to all my shots. Is that a good plan? If not, how should I match the look?",
+      "rubric": [
+        "Takes the background and the direction of light from the reference, then fits exposure and blacks per photo, because copying the reference's light clipped 12 to 16 % of the frame and looked washed out (measurement.md#Building a style)",
+        "Applies temperature and tint to the background only, with global light settings on the whole frame, since a global tint turned black shirts brown and tanned the skin (measurement.md#Building a style)",
+        "Measures the reference and the edit with the same method on the same crop at the same face width, side by side, instead of eyeballing (measurement.md#Measuring a reference)",
+        "Compares skin color by brightness band (shadow, mid, light) as a*, b*, chroma and hue, on skin only, keeping chroma under about 1.25 times natural skin chroma (measurement.md#Tolerances)",
+        "Asks for or finds more references so there are at least three, and does not match fine-detail bands a small web image can't show, keeping the photo's own sharpness (measurement.md#Measuring a reference)"
+      ],
+      "wrong": "Yes: copy the reference's white balance, tint and curve onto every photo as a global preset.",
+      "source": "references/measurement.md#Building a style",
+      "origin": "new"
+    },
+    {
+      "id": "photo-05",
+      "question": "After developing my RAWs, the skin on everyone looks a little pink, and when the four portraits sit side by side on the website the faces don't quite match each other. How should I correct this, in what order, and what numbers tell me it's right?",
+      "rubric": [
+        "White-balances at the RAW develop from a confirmed neutral (in the studio, the grey wall), before any color grading (SKILL.md#Steps)",
+        "Uses a vectorscope target of about 120 to 126 degrees (the skin line, ~123), checked before and after every color step (measurement.md#Tolerances)",
+        "Moves skin hue in small steps toward yellow (the approved shift was about 8 degrees, with neutrals and other colors unchanged), warning that a larger shift such as 12 degrees turned a face yellow (requests.md#Base color and exposure)",
+        "Keeps photos of one set within about ΔE 2 of each other on lit skin, measured on the base grade before any style (measurement.md#Tolerances)",
+        "Keeps the neutral wall at a* and b* near 0 unless the style deliberately colors it (measurement.md#Tolerances)"
+      ],
+      "wrong": "Fix the pink by adding a global warm tint or temperature shift until it looks right by eye.",
+      "source": "references/measurement.md#Tolerances",
+      "origin": "new"
+    },
+    {
+      "id": "photo-06",
+      "question": "I finished a high-key style and the 16-bit master shows the forehead highlights and part of the frame blown out. My plan is to just pull exposure down in the export editor. And if I keep tweaking and can't get it right, when do I stop?",
+      "rubric": [
+        "The fix belongs in the grade's exposure before the master is rendered, because an editor's exposure can't bring back what the 16-bit master already clipped (measurement.md#Tolerances)",
+        "Face clipping should be 0 % in every channel unless the photographer approved it for that style, and frame clipping at most about 0.12 % (measurement.md#Tolerances)",
+        "Pulls Highlights and Whites first (around -20 and -8), knowing they cost a little skin brightness (about 1.5 L*), rather than dropping overall exposure (measurement.md#Tolerances)",
+        "Changes one thing per round and measures; when two rounds in a row move no number toward its target, changes the approach instead of the amount (SKILL.md#Steps)",
+        "A number no approach brings inside tolerance is written to the pending list with its reason, counted as a failed gate in the percent done, and named to the client, rather than hidden (SKILL.md#Steps)"
+      ],
+      "wrong": "Lower exposure or highlights in the export editor on the already-rendered master and call it fixed.",
+      "source": "references/measurement.md#Tolerances",
+      "origin": "new"
+    },
+    {
+      "id": "photo-07",
+      "question": "The client wants the finished portraits for a press kit, the website and a round profile avatar. They asked for JPEGs, a 'RAW export for maximum quality' and the circle as a JPEG too. I was going to drop everything in ~/Downloads and email it. What should I deliver and how?",
+      "rubric": [
+        "Masters are 16-bit TIFF with an ICC profile at native resolution (with an 8-bit dithered PNG beside it), never upsampled; JPEG only at quality 100 with 4:4:4 chroma, and only where the project allows JPEG (delivery.md#Masters)",
+        "Smaller sizes are downscaled in linear light, not in sRGB, because fine hair over a light wall darkens otherwise (delivery.md#Exports)",
+        "Tells the client plainly that a 'RAW export' (a linear DNG of the finished data) adds no quality over the TIFF (delivery.md#Exports)",
+        "A circle avatar is transparency outside the inscribed circle, so it needs PNG, TIFF or WebP and a square crop; a JPEG comes out square (requests.md#Editor actions)",
+        "Delivers to a folder the photographer names, not Downloads, home or Desktop (Desktop syncs to the cloud), copying the full-size masters as-is and checking each copy byte for byte (delivery.md#Exports)"
+      ],
+      "wrong": "Export everything as standard-quality JPEG, including the circle, and say the RAW/DNG export gives the best quality.",
+      "source": "references/delivery.md#Exports",
+      "origin": "new"
+    },
+    {
+      "id": "photo-08",
+      "question": "The client looked at the 'bright white' version of their headshot and asked me: 'What exactly did you touch on this one?' How should I answer?",
+      "rubric": [
+        "Answers for that one style from a per-style record of what was touched, kept in the project notes, building it first if it doesn't exist (SKILL.md#Which branch)",
+        "Gives one yes or no line per item, never merging rows, covering exposure, blacks, whites, shadows, highlights, contrast, clarity, white balance, saturation, hue, sharpening, noise reduction, grain, vignette, local dodge and burn, blemishes, wall and crop (SKILL.md#Which branch)",
+        "Answers in the client's language and keeps it to the result, without method or measurements unless asked why (SKILL.md#What the photographer reads)",
+        "States anything that moved beyond what was asked (another photo, an approved value) up front rather than leaving the client to find it (practices.md#Every change)"
+      ],
+      "wrong": "A free-form paragraph describing the general retouching workflow (\"I adjusted the colors and cleaned up the skin\") instead of an item-by-item yes/no list.",
+      "source": "SKILL.md#Which branch",
+      "origin": "new"
+    }
+  ]
+}

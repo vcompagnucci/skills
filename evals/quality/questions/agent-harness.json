@@ -1,0 +1,117 @@
+{
+  "skill": "agent-harness",
+  "questions": [
+    {
+      "id": "harness-01",
+      "question": "We're a mid-size fintech and want an AI agent answering customer support tickets that arrive in our Zendesk help desk. Nothing legally forces the data or the loop to stay in our own infrastructure. Engineering wants to write its own agent loop on the raw Messages API for maximum control; ops likes a CX platform like Intercom Fin; someone else suggested Claude Managed Agents. How should we decide, and what should we make sure we keep control of whichever way we go?",
+      "rubric": [
+        "Recommends against writing the loop on the raw API by default: with no perimeter requirement and the agent not being the product itself, a hosted option is the default, and since a vendor already lives where the work arrives (the help desk) the shortlist is a vertical CX vendor and a model vendor's hosted harness (build-or-buy.md#Choosing)",
+        "Says to decide by running the same set of the team's own conversation cases against each candidate, not by vendor demos (build-or-buy.md#Choosing)",
+        "Names what stays theirs regardless: the tools/backend actions with policy checks inside them, the procedures and prompt, full conversation export with each tool call's input and output for their own evaluation, pinned versions with staging and one-step rollback, and their own cost accounting (build-or-buy.md#What stays yours whatever you choose)",
+        "Lists concrete questions to get answered in writing before signing, such as: full export via API, whether verified user identity reaches the backend in a field the model can't change, data processing/retention/training terms, pinning plus staging plus traffic split plus rollback, and how billing defines a 'resolved' case (build-or-buy.md#Ask a vendor before signing)",
+        "Flags that an idle or paused session must survive longer than the longest wait for a human, and asks the vendor how long sessions live before deletion (build-or-buy.md#Ask a vendor before signing)"
+      ],
+      "wrong": "Recommends building the custom loop on the raw API because control matters most, or choosing the vendor whose demo looked best, without running the team's own cases on each option.",
+      "source": "references/build-or-buy.md#Choosing",
+      "origin": "new"
+    },
+    {
+      "id": "harness-02",
+      "question": "Our coding agent is built on the Vercel AI SDK agent class. On big refactors it sometimes hands back a half-finished answer as if it were done, and the traces show those runs stopped at exactly 20 steps. Separately, when the typecheck tool fails because of a bad argument, the agent often calls it again with the same arguments several times in a row. My plan is to bump the step limit to 200 and kill the run as soon as it repeats a call. Good plan?",
+      "rubric": [
+        "Explains that 20 is the SDK's default step cap and that hitting the cap is a step-limit ending, never a finished answer; the cap should be set from the team's own measured distribution of model calls per turn, not just raised to a big number (loop.md#Stop conditions)",
+        "At the step limit, recommends one final call with tool use switched off for that request (tool_choice none) so the model reports what it did and what's still open, and warns against removing the tools to do it because that breaks the cache and earlier reasoning (loop.md#Stop conditions)",
+        "Recommends counting consecutive tool errors separately from the step cap, reset on any success, so a run that keeps failing stops early while a long run with occasional failures continues (loop.md#Stop conditions)",
+        "Advises against killing the run on the first repeat: return an error naming the bad or missing argument and warn that the next repeat ends the run, because the model usually repairs the call itself once it sees the error (loop.md#Stop conditions)",
+        "Suggests showing the model an advisory budget for the whole turn, sized from measured data and set once, while keeping hard caps (output, steps, spend) in code (loop.md#Stop conditions)"
+      ],
+      "wrong": "Agrees to raise the cap to 200 and to terminate immediately on a repeated call, treating whatever text exists at the cap as the final answer.",
+      "source": "references/loop.md#Stop conditions",
+      "origin": "brains/agent-security/tests/questions4.tsv"
+    },
+    {
+      "id": "harness-03",
+      "question": "We run a browser agent that fills out and submits government benefit forms for our users. Current setup: the run's state lives in the user's browser tab and streams from there, we save a checkpoint only when the whole run finishes, and if a worker crashes we restart the task from the beginning. Last week a worker died right after clicking Submit, the restart submitted the same form again, and the portal's status webhook then reached us twice and we emailed the user twice. How should we redesign this?",
+      "rubric": [
+        "Moves run state and the session log to the server, outside the worker process; a closed tab or dropped connection is not a cancel, the run continues and the client reconnects by run id and stream cursor (state.md#Where state lives)",
+        "Checkpoints after every model call inside the loop, written before the next step starts, and journals each side effect, so a restart resumes from the last checkpoint instead of from the beginning (state.md#Checkpoints)",
+        "After a crash or timeout on a state-changing action like Submit, reads the real state (did the portal receive it?) before continuing and never resends the submission automatically; state-changing actions carry an idempotency key built from the run id and call id, not generated per attempt (failures.md#Failures and retries)",
+        "Treats webhooks as at-least-once: acknowledge fast, dedupe on the delivery id for as long as the sender retries, and fetch current state rather than acting on the payload (state.md#Sessions and the log)",
+        "Fences out a presumed-dead worker with a monotonic epoch so a late write from the old worker is rejected after a replacement takes over (state.md#Where state lives)"
+      ],
+      "wrong": "Proposes simply wrapping the run in automatic retries from the start (or retrying Submit on any error) without reading the portal's real state first or adding idempotency keys.",
+      "source": "references/state.md#Checkpoints",
+      "origin": "brains/agent-security/tests/questions3.tsv"
+    },
+    {
+      "id": "harness-04",
+      "question": "Our support agent may only issue refunds over $200 after a supervisor approves in Slack, which can take anywhere from minutes to a day. Right now the Python worker just awaits an asyncio.Event until the Slack button is clicked. In the same turn the agent usually also calls update_shipping_address. Workers get recycled on deploys and we've seen a few addresses updated twice and some approvals silently lost. How should the approval wait work?",
+      "rubric": [
+        "Says not to wait in process for an answer that can take minutes or days: record the pending call in a checkpoint, end the process at zero compute, and resume the same run when the answer arrives, instead of starting a new conversation (humans.md#Pausing for a human)",
+        "Lists what the checkpoint must hold, including the transcript, the pending call and approval, finished sibling results, queued user messages, the conversation's owner, and the agent version the run started on, which it must finish on (humans.md#Pausing for a human)",
+        "Stores the finished sibling result (update_shipping_address) before pausing, so resuming doesn't call the model again and re-run it (humans.md#Pausing for a human)",
+        "On resume, takes ownership of the run first, then reloads its history, then re-runs the refund tool's check with the supervisor's answer (humans.md#Pausing for a human)",
+        "Gives the paused run its own approval deadline, longer than the longest expected wait but shorter than the session lifetime, returning an explicit no-answer result on timeout; the approval belongs only to the turn that asked for it (humans.md#Pausing for a human)"
+      ],
+      "wrong": "Keeps the in-process wait and just adds a longer timeout or persistence for the Event, or re-prompts the agent in a fresh turn/conversation once the supervisor approves.",
+      "source": "references/humans.md#Pausing for a human",
+      "origin": "new"
+    },
+    {
+      "id": "harness-05",
+      "question": "I'm building a data analyst agent over our Snowflake warehouse and internal metrics API. It has 35 tools, basically one per internal API endpoint (list_metrics, get_metric, get_metric_owner, list_dashboards, and so on), plus run_sql, which returns the whole result set as text and sometimes produces around 200K tokens. Answers are often wrong and the agent picks odd tools. My idea is to split it into five specialist sub-agents, one per tool group. Before I do that, what would you change?",
+      "rubric": [
+        "Fixes the tools before splitting into agents: group tools by the user's intent rather than one per endpoint, and remove overlap, since overlapping tools confuse the model more than tool count does (tools.md#Which tools)",
+        "Caps what a single tool result shows the model (warn around 10K tokens, cap around 25K), stores the full result where the agent can fetch it, and returns a preview plus a reference; for structured/JSON data pages it or offers a concise/detailed format instead of cutting the middle (tools.md#What tools return)",
+        "Returns only the fields the next decision needs, with ids resolved to names (tools.md#What tools return)",
+        "Past about 10 tools or 10K tokens of definitions, loads tool definitions on demand (keeping the 3 to 5 most used loaded, deferring whole groups) and picks tools at each step rather than once from the first message (tools.md#Many tools, or many calls)",
+        "Lets code run chains of dependent calls or filter large data in a sandbox with an allowlist (programmatic tool calling), showing the model only what needs judgment (tools.md#Many tools, or many calls)"
+      ],
+      "wrong": "Endorses splitting into five sub-agents as the first fix, or suggests truncating run_sql output to the first N rows/characters with no stored full result or reference.",
+      "source": "references/tools.md#Many tools, or many calls",
+      "origin": "new"
+    },
+    {
+      "id": "harness-06",
+      "question": "Our internal IT helpdesk assistant (Claude) has a system prompt that begins 'Current time: {now}. Employee: {name}, department: {dept}, open tickets: {tickets}', followed by about 6K tokens of IT policy. Depending on the employee's role we add or remove admin tools partway through a conversation, and when an employee asks about VPN we splice the VPN troubleshooting guide into the system prompt. Our input token bill is far higher than we expected. What would you change?",
+      "rubric": [
+        "Orders the request for the prompt cache: static content (instructions, tools, policy) first and dynamic content last, with no timestamp or per-user data in the system prompt; the employee's data goes in a labeled context block or tool result near the end (context.md#What the model sees each turn)",
+        "Keeps the tool list stable within a conversation because tools sit in the cached prefix; rather than adding/removing tools, masks availability or enforces role policy in the handler when the call runs (or uses an in-band mechanism the model supports) (tools.md#Many tools, or many calls)",
+        "Loads guidance like the VPN guide on demand as a message after the newest turn (or via a procedure catalog and load tool) instead of rewriting the system prompt, so the cached prefix never changes (context.md#What the model sees each turn)",
+        "Notes that changing model settings such as effort or thinking mid-conversation can also break the cache (context.md#Per-provider cache details)",
+        "Says to measure by reading cached tokens on every response (cache_read_input_tokens) and judge changes by total input cost (compaction.md#Clear before you summarize)"
+      ],
+      "wrong": "Suggests shrinking the prompt by dynamically filtering which tools and policy sections are sent each turn based on the question, which breaks the cache prefix and raises cost.",
+      "source": "references/context.md#What the model sees each turn",
+      "origin": "new"
+    },
+    {
+      "id": "harness-07",
+      "question": "We have a back-office agent that investigates suspicious transactions over long sessions; it routinely reaches 180K tokens of context, much of it raw query results. Our plan for long sessions: when the analyst comes back the next morning, make a separate 'summarize this conversation' call, then send our summary followed by the last 10 turns verbatim and continue. We run it on a Claude model that keeps its reasoning across turns. Any problems with that?",
+      "rubric": [
+        "Clears old tool results that can be fetched again (or moves them to a file and leaves the path) before summarizing, because a summary is lossy; clears in batches at turn boundaries (compaction.md#Clear before you summarize)",
+        "Compacts at the end of a turn while the cache is still warm, ideally built in the background from a soft threshold, not when the analyst returns the next morning, when the summarize call reads the whole prefix cold at full price (compaction.md#When and where to cut)",
+        "Warns that keeping recent turns verbatim behind a self-written summary invalidates the reasoning in those turns on a model that keeps reasoning across turns; either replace the whole history with the summary or use the provider's compaction for summary plus recent turns (compaction.md#Writing the summary)",
+        "Writes the summary prompt as a handoff: decisions, exact ids and numbers, done versus only planned, open items, unknowns marked UNVERIFIED, no tool calls; then re-sends system instructions and keeps loaded procedures (compaction.md#Writing the summary)",
+        "Checks stop_reason and the summary's size (and ideally that it keeps the next intent) before it replaces the history, and keeps the full append-only log as the source of truth (compaction.md#Writing the summary)"
+      ],
+      "wrong": "Endorses summarizing on the analyst's return and keeping the last N turns verbatim after the custom summary as a safe, standard pattern.",
+      "source": "references/compaction.md#Writing the summary",
+      "origin": "new"
+    },
+    {
+      "id": "harness-08",
+      "question": "We're designing the customer support agent for our e-commerce app. The plan is a triage agent that reads each customer message and hands the conversation off to a billing agent, a returns agent, or a shipping agent, with a reviewer agent that checks every answer before it goes out. Each specialist talks to the customer directly and can call our refund and order APIs, and the triage model decides who gets the conversation. Is this a good architecture?",
+      "rubric": [
+        "Starts from one agent and splits only for a measured failure (context flooding, independent parallel work, tool overload after tool fixes); multi-agent costs roughly 3 to 10 times the tokens (multi-agent.md#Whether to split)",
+        "Keeps one agent owning the customer conversation, loading the right procedures per case, and splits the back office, not the conversation (multi-agent.md#Whether to split)",
+        "Criticizes splitting by role (triage/worker/reviewer) because agents play telephone; split by context instead, and if a check is needed use a clean-context verifier given only the artifact and criteria (multi-agent.md#Whether to split)",
+        "If specialists are used, routes in code via structured classification rather than a model-decided transfer, since model routing varies on the same request and a wrong takeover is hard to undo (multi-agent.md#Who keeps the conversation)",
+        "Keeps state-changing backend actions such as refunds with the main agent so there's one place to check them, and caps depth, concurrency and spend in code (multi-agent.md#Who keeps the conversation)"
+      ],
+      "wrong": "Approves the model-routed handoff network with a reviewer agent and refund access for every specialist as a sound production design.",
+      "source": "references/multi-agent.md#Whether to split",
+      "origin": "new"
+    }
+  ]
+}

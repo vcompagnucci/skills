@@ -1,0 +1,117 @@
+{
+  "skill": "apple-hig",
+  "questions": [
+    {
+      "id": "hig-01",
+      "question": "In my iOS email app, tapping Cancel on a draft that has text shows an alert titled 'Warning' with Yes and No buttons. Swiping a message to delete it shows an alert 'Are you sure you want to delete this email?' with OK and Cancel. How should I redo both?",
+      "rubric": [
+        "Moves the draft choice into an action sheet, since it offers choices about an action the person started, with options like Delete Draft and Save Draft (references/presentation-and-windows.md#Choosing the presentation)",
+        "Removes the delete confirmation: deleting email is common and undoable, and alerts are for uncommon destructive actions that can't be undone (references/presentation-and-windows.md#Alerts and action sheets)",
+        "Titles buttons in one or two words that name the result, never Yes or No, never OK as the button that confirms an action, and titles the canceling button Cancel (references/presentation-and-windows.md#Alerts and action sheets)",
+        "Puts the destructive choice at the top of the action sheet in the destructive style and Cancel at the bottom, with a one-line title and no scrolling (references/presentation-and-windows.md#Alerts and action sheets)",
+        "Replaces a bare 'Warning' with an alert title that says what happened and why, in two lines at most (references/presentation-and-windows.md#Alerts and action sheets)"
+      ],
+      "wrong": "Keep a confirmation alert on every delete and just relabel its buttons Delete and Cancel.",
+      "source": "references/presentation-and-windows.md#Alerts and action sheets",
+      "origin": "brains/apple-hig/tests/questions.txt"
+    },
+    {
+      "id": "hig-02",
+      "question": "Our iPad reading app has five main sections (Home, Library, Search, Collections, Store) and a library nested four levels deep (shelf, series, book, chapter). Should I put a tab bar at the bottom like the iPhone version, or use a sidebar?",
+      "rubric": [
+        "Prefers a tab bar near the top of the screen on iPad, fixed or convertible to a sidebar, rather than a bottom tab bar (references/navigation-and-search.md#Tab bars)",
+        "Mentions the adaptable sidebar style: the app opens with a sidebar or a tab bar and a button switches between them (references/navigation-and-search.md#Sidebars)",
+        "Starts from five or fewer default tabs and lets people customize the tab bar (references/navigation-and-search.md#Tab bars)",
+        "Limits a sidebar to two levels and handles the deeper library with a split view that adds a content list between sidebar and detail (references/navigation-and-search.md#Choosing the component)",
+        "Never hides the sidebar by default and never hides or disables a tab (references/navigation-and-search.md#Sidebars)"
+      ],
+      "wrong": "Put the same bottom tab bar as iPhone on iPad, or use a hamburger drawer for the sections.",
+      "source": "references/navigation-and-search.md#Tab bars",
+      "origin": "brains/apple-hig/tests/questions.txt"
+    },
+    {
+      "id": "hig-03",
+      "question": "We're redesigning our iOS fitness app for the Liquid Glass look. The plan: workout feed cards made of Liquid Glass, our brand orange on every toolbar button and on the tab bar labels, and clear glass playback controls over full-bleed workout video. Feedback?",
+      "rubric": [
+        "Keeps Liquid Glass for controls and navigation floating above content, not for content like feed cards, which use standard materials (references/visual-design.md#Choosing materials, accent color, and fonts)",
+        "Uses accent color sparingly, for primary actions and status like an unread badge or the selected tab, tinting the background of one prominent button rather than many controls (references/visual-design.md#Choosing materials, accent color, and fonts)",
+        "Lets the content layer set the bars' look, preferring monochrome bar labels over colored ones, especially over colorful content (references/navigation-and-search.md#Toolbars)",
+        "Allows clear glass only over rich media like video, with a dark dimming layer at 35% opacity behind it unless AVKit controls supply their own (references/visual-design.md#Choosing materials, accent color, and fonts)",
+        "Applies Liquid Glass to custom controls sparingly, only on the most important functional elements (references/visual-design.md#Materials)"
+      ],
+      "wrong": "Make the feed cards Liquid Glass and tint every control brand orange for consistency.",
+      "source": "references/visual-design.md#Choosing materials, accent color, and fonts",
+      "origin": "brains/apple-hig/tests/questions.txt"
+    },
+    {
+      "id": "hig-04",
+      "question": "We're adapting our iOS mail app for iPhone Duo, the foldable. Do we need a separate layout for each pose, and what happens to our bottom toolbar and tab bar?",
+      "rubric": [
+        "Builds one layout that resizes, not one per pose: compact width on the outer display and regular width on the inner one, with no fixed widths (references/principles-and-platforms.md#iPhone Duo)",
+        "Follows the system's vertical placement of bars, at the side on every display except the inner display in portrait (references/principles-and-platforms.md#iPhone Duo)",
+        "Orders the vertical toolbar Back or Close first, then prominent actions like Done, then other groups, knowing items overflow bottom to top, and keeps frequent items like Compose and badged items visible (references/principles-and-platforms.md#iPhone Duo)",
+        "Keeps the tab bar in navigation-focused views (toolbar items overflow) and minimizes it in task-oriented views (references/principles-and-platforms.md#iPhone Duo)",
+        "Adds a hierarchy level on the inner display, like list and message side by side, uses an even number of grid columns there, and gives toolbar items a title and a symbol with the ellipsis left to the system overflow (references/principles-and-platforms.md#iPhone Duo)"
+      ],
+      "wrong": "Design a separate custom layout for each fold pose.",
+      "source": "references/principles-and-platforms.md#iPhone Duo",
+      "origin": "brains/apple-hig/tests/questions.txt"
+    },
+    {
+      "id": "hig-05",
+      "question": "I'm building the Settings window for a macOS photo app. Our designer ported the iOS screen: every option is a switch, the export format is a row of seven radio buttons, a Sync switch sits in the window toolbar, body text is 17 pt and controls are 44 pt tall, and the menu item says Preferences. What should change?",
+      "rubric": [
+        "Uses checkboxes for single on/off settings on the Mac, a switch only to emphasize a setting like turning a group on or off, mini switches in a grouped form, and checkboxes rather than switches for a hierarchy (references/controls-and-data-entry.md#Toggles)",
+        "Replaces the seven radio buttons with a pop-up button, since radio sets run two to five options (references/controls-and-data-entry.md#Toggles)",
+        "Moves the switch out of the toolbar: switches, checkboxes and radio buttons never go in the window frame, toolbars or status bars (references/controls-and-data-entry.md#Toggles)",
+        "Uses Mac sizes: 13 pt default text (10 pt minimum) and 28x28 pt default controls (20x20 pt minimum), not the iOS 17 pt and 44 pt (references/numbers.md#iPhone and iPad vs Mac)",
+        "Opens app-level settings from Settings… in the app menu, with document-specific settings in the File menu (references/buttons-and-menus.md#The menu bar)"
+      ],
+      "wrong": "Keep the iOS switches, 17 pt text and 44 pt controls for consistency across platforms.",
+      "source": "references/controls-and-data-entry.md#Toggles",
+      "origin": "new"
+    },
+    {
+      "id": "hig-06",
+      "question": "For our iOS reading app, the PM wants a Light / Dark / Match System picker in the app's settings, and our designer hard-coded a #FFFFFF background with #777777 body text. What does Apple recommend?",
+      "rubric": [
+        "Advises against an app-specific appearance setting: people would adjust more than one setting and may think the app is broken when it ignores their systemwide choice (references/visual-design.md#Dark Mode)",
+        "Reserves a dark-only appearance for rare cases such as media viewing apps (Stocks on iPhone) (references/visual-design.md#Dark Mode)",
+        "Replaces hard-coded values with semantic system colors or Color Sets with light and dark variants, since Dark Mode is not an inversion (references/visual-design.md#Dark Mode)",
+        "Flags that the gray text needs at least 4.5:1 contrast and that custom colors should aim for 7:1, especially small text (references/visual-design.md#Dark Mode)",
+        "Checks legibility in both appearances with Increase Contrast and Reduce Transparency, separately and together (references/visual-design.md#Dark Mode)"
+      ],
+      "wrong": "Add the Light / Dark / System picker; an in-app theme choice is best practice.",
+      "source": "references/visual-design.md#Dark Mode",
+      "origin": "brains/apple-hig/tests/questions.txt"
+    },
+    {
+      "id": "hig-07",
+      "question": "I'm designing the toolbar for a macOS document editor, Pages-like. We have about 14 actions, the window title shows the app name 'Inkwell Studio Pro', and some commands like Insert Chart exist only in the toolbar. Give me the rules I need, including Apple's exact limits.",
+      "rubric": [
+        "Lays out three areas: leading (back, sidebar toggle, title, not customizable), center (common actions, customizable, collapsing into overflow as the window narrows), trailing (inspector, search, primary action, always available) (references/navigation-and-search.md#Toolbars)",
+        "Gives one primary action the prominent style on the trailing side and groups items by function and frequency in three groups at most (references/navigation-and-search.md#Toolbars)",
+        "Writes a window title under 15 characters that is never the app name, or leaves it empty when redundant (references/navigation-and-search.md#Toolbars)",
+        "Makes every toolbar item also a menu bar command, because people can hide or customize the toolbar (references/navigation-and-search.md#Toolbars)",
+        "Lets the system add the overflow menu instead of adding one by hand, and lets people customize the toolbar (references/navigation-and-search.md#Toolbars)"
+      ],
+      "wrong": "Add your own '…' overflow menu and keep the app name as the window title.",
+      "source": "references/navigation-and-search.md#Toolbars",
+      "origin": "brains/apple-hig/tests/questions.txt"
+    },
+    {
+      "id": "hig-08",
+      "question": "We're adding AI-generated summaries of meeting notes to our iPad and Mac notes app. Legal wants a one-time disclaimer at first launch. How should the app tell people the feature uses AI, and handle the AI's mistakes?",
+      "rubric": [
+        "Discloses when and where AI is used, at the point of use, never letting AI content pass as a person's work, and states known limitations up front (references/ai-and-machine-learning.md#Generative AI)",
+        "Tells people generated content may contain errors, and scopes generation so the model isn't asked for facts it has no verified data for (references/ai-and-machine-learning.md#Generative AI)",
+        "Puts Edit, Undo, Retry or Adjust next to the summary and acknowledges when a correction takes effect (references/ai-and-machine-learning.md#Generative AI)",
+        "Offers voluntary feedback such as thumbs up and down in a place that doesn't interrupt (references/ai-and-machine-learning.md#Generative AI)",
+        "Shows specific progress copy like 'Summarizing key themes from your notes' instead of 'Processing…', and keeps the app working when the feature is unavailable (references/ai-and-machine-learning.md#Generative AI)"
+      ],
+      "wrong": "A one-time disclaimer at first launch is enough disclosure.",
+      "source": "references/ai-and-machine-learning.md#Generative AI",
+      "origin": "brains/apple-hig/tests/questions.txt"
+    }
+  ]
+}

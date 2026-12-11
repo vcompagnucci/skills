@@ -1,0 +1,116 @@
+{
+  "skill": "system-prompts",
+  "questions": [
+    {
+      "id": "prompts-01",
+      "question": "Write the system prompt for a customer-support agent for an online furniture store. It can look up orders, start returns up to 30 days after delivery, and hand off to a human team. It answers in a chat widget on the website.",
+      "rubric": [
+        "Puts checkable success criteria and a baseline run with no prompt on a few scenarios first, as the test to run before adopting the draft (iterate.md#Before the first draft)",
+        "The draft opens with an identity line naming the store and kind of agent, the goal with its finish line, and the deployment context (website chat widget, what it renders) (anatomy.md#Start from a skeleton)",
+        "One procedure per request type (order lookup, return, handoff), each with a trigger, steps and a concrete exit, with the 30-day window stated as a checkable condition on the delivery date (SKILL.md#Steps)",
+        "Escalation as countable triggers (an explicit request for a human escalates at once; frustration or the same question across about three turns offers a human once) plus the exact sentence the agent says (procedures.md#Escalation, fallbacks and retries)",
+        "Exact honest-exit sentences for \"I don't know\", out of scope, and a failed or empty tool result, and no shouted capitals or absolute words except at most one or two invariants backed by code (SKILL.md#What every prompt gets right)"
+      ],
+      "wrong": "A prompt of NEVER/ALWAYS/IMPORTANT rules with \"escalate if the customer seems frustrated\" and no sentence for unknowns or tool failures.",
+      "source": "SKILL.md#Steps",
+      "origin": "brains/system-prompts/tests/questions.tsv"
+    },
+    {
+      "id": "prompts-02",
+      "question": "Review this system prompt and tell me what to change: \"You are a helpful assistant for Acme Bank. NEVER give financial advice. ALWAYS be polite. IMPORTANT: Do not make things up. If the user is angry, escalate. You MUST use the tools. Think step by step before answering. Respond in markdown.\"",
+      "rubric": [
+        "Gives every line a verdict (keep, rewrite, move or delete), and for each line not kept says what goes wrong and writes the replacement (SKILL.md#Steps)",
+        "Rewrites \"You are a helpful assistant for Acme Bank\" as an identity line naming the product, the kind of agent, where it runs and whom it serves, and deletes \"ALWAYS be polite\" since politeness is already the default (common-lines.md#Identity, emphasis and tone)",
+        "Rewrites \"NEVER give financial advice\" as scope (topics covered, topics not covered, one exact sentence for outside them) and \"Do not make things up\" as an honest-exit sentence (common-lines.md#Grounding, asking and escalation)",
+        "Rewrites \"If the user is angry, escalate\" as countable triggers plus the exact sentence to say while handing off, because a mood cannot be tested (common-lines.md#Grounding, asking and escalation)",
+        "Rewrites \"You MUST use the tools\" as one \"Use X when...\" line per tool, deletes \"Think step by step\" on a reasoning model in favor of the effort setting, and replaces \"Respond in markdown\" with the surface and what it renders (common-lines.md#Thinking, checking and effort)"
+      ],
+      "wrong": "Keep the lines and add more emphasis (CRITICAL, bold) to the rules the model breaks.",
+      "source": "references/common-lines.md#Grounding, asking and escalation",
+      "origin": "brains/system-prompts/tests/questions.tsv"
+    },
+    {
+      "id": "prompts-03",
+      "question": "We're moving our support agent from Claude Opus 5 to Opus 5.5. What should we change in the prompt, and what should we check before shipping?",
+      "rubric": [
+        "Starts by reading the target model's newest prompting guide, switching the model with the prompt unchanged and running representative evals before editing anything (models.md#Migrating to a new model)",
+        "Sets reasoning effort explicitly: Opus 5.5 defaults to medium while Opus 5 ran at high, so with effort omitted the same prompt runs one level lower; test the old effort and one level lower (models.md#Claude)",
+        "Removes obsolete scaffolding first (verification and re-check lines, \"think carefully\", anti-laziness and thoroughness shouting), then adds only the smallest instruction that fixes a measured regression, re-running evals after each change (models.md#Migrating to a new model)",
+        "Rereads every \"always\" and \"never\" assuming the newer model applies it literally, including in cases nobody intended (models.md#Migrating to a new model)",
+        "Ship check: evals match or beat the old model, the prompt is no longer than before, and each model-specific line left names the defect it covers (SKILL.md#Steps)"
+      ],
+      "wrong": "Rewrite the whole prompt for the new model first, then test it.",
+      "source": "references/models.md#Migrating to a new model",
+      "origin": "brains/system-prompts/tests/questions.tsv"
+    },
+    {
+      "id": "prompts-04",
+      "question": "I read that Anthropic now recommends putting every instruction in capital letters for Claude 5 models. Should I rewrite my prompt?",
+      "rubric": [
+        "Does not accept the claim as stated: without a link or document it cannot be dated or checked, so it asks for the source (or searches when it can) and keeps the current guidance until then (SKILL.md#Which source wins)",
+        "Current guidance: capitals and absolute words only for the one or two true invariants, each backed by a check in code, with the other rules written as decision rules with their reason (instructions.md#Keep emphasis for invariants)",
+        "Explains why: overused emphasis makes the model rigid and overcautious, gets applied literally after a model change, and when many lines are emphasized none stands out (instructions.md#Keep emphasis for invariants)",
+        "If a dated source does show it, the newest date wins and the answer names the rule it replaces (SKILL.md#Which source wins)"
+      ],
+      "wrong": "Yes, rewrite the prompt in capitals since Anthropic recommends it for Claude 5.",
+      "source": "SKILL.md#Which source wins",
+      "origin": "brains/system-prompts/tests/questions.tsv"
+    },
+    {
+      "id": "prompts-05",
+      "question": "Our repo's AGENTS.md has grown to about 900 lines (roughly 45 KB): build commands, style rules, a full deploy runbook, architecture notes and a list of past incidents. We use it with Codex and Devin, and the agents seem to ignore rules near the bottom. What should we do?",
+      "rubric": [
+        "Explains the cutoff: Codex stops adding instruction files at its 32 KiB combined default and silently truncates past it, and Devin auto-loads only the first 16 KiB of each AGENTS.md, so the tail is never read (instruction-files.md#Caps, names and delivery)",
+        "Puts the critical lines at the top and moves specialized rules into nested files near the code they govern (instruction-files.md#Caps, names and delivery)",
+        "Keeps the always-on file to commands, conventions, gotchas and pointers the agent cannot find by looking, as a short map into versioned docs rather than a manual (instruction-files.md#Keep the always-on file small)",
+        "Moves the runbook and other workflows into skills or referenced docs, saying which doc serves which situation, and puts anything that must happen every time in a hook or CI check, since the file is advisory (instruction-files.md#Write lines the agent can act on)",
+        "Cuts any line whose removal would not cause a mistake, and adds rules only after a repeated mistake (instruction-files.md#Start small and grow from mistakes)"
+      ],
+      "wrong": "File length does not matter because the agent reads the whole file; just bold or capitalize the rules at the bottom.",
+      "source": "references/instruction-files.md#Caps, names and delivery",
+      "origin": "brains/system-prompts/tests/questions.tsv"
+    },
+    {
+      "id": "prompts-06",
+      "question": "We're turning our chat support agent into a phone agent. What has to change in its prompt?",
+      "rubric": [
+        "Tells the model it is speaking: plain text with no markdown, lists, URLs or emojis, replies of one to three short sentences, one question per turn (voice-agents.md#Tell the model it is speaking)",
+        "Gives the spoken form for each kind of value (prices, dates, phone numbers digit by digit, emails letter by letter), rounds what the caller does not need exactly, and keeps machine format in tool parameters (voice-agents.md#Numbers, identifiers and names)",
+        "Collects one field per turn and reads identifiers back before acting on them (voice-agents.md#Numbers, identifiers and names)",
+        "Allows a short preamble naming the action only before slow tools or checks, never filler like \"Let me think\", and says what to do on barge-in during a passage that must be said verbatim (voice-agents.md#Preambles, interruptions and how it sounds)",
+        "Carries over countable escalation triggers (for example 2 failed tool attempts on the same task or 3 consecutive no-match or no-input events) with the transfer sentence, and keeps the prompt small because it is resent every turn and adds latency (procedures.md#Escalation, fallbacks and retries)"
+      ],
+      "wrong": "Just add \"be concise and conversational\" to the existing chat prompt.",
+      "source": "references/voice-agents.md#Tell the model it is speaking",
+      "origin": "brains/system-prompts/tests/questions.tsv"
+    },
+    {
+      "id": "prompts-07",
+      "question": "Our support agent runs on a current reasoning model. A teammate wants to paste 15 example conversations into the system prompt, each showing the agent's step-by-step reasoning before its reply, so it learns how we think. Good idea?",
+      "rubric": [
+        "Start zero-shot on a current reasoning model and add examples only when an eval shows a behavior gap they can fix; missing knowledge goes into context, not examples (examples.md#Whether to add examples at all)",
+        "Keep worked reasoning out of the examples: reasoning demos cost accuracy on reasoning models, so state the method as an instruction instead (examples.md#Worked reasoning in examples)",
+        "If examples are added, start at 3 to 5 diverse ones drawn from real cases, tagged, in identical format and obeying the instructions exactly, because the model copies details (examples.md#Writing the set)",
+        "More is not automatically better: measured accuracy peaked and then fell as examples were added on several models, so test a few counts; many-shot is for classification or extraction behavior that resists instructions (examples.md#Where the answer depends on the case)",
+        "Examples tied to one request type go in the procedure or skill that loads when that case matches, not the always-on prompt (examples.md#Where examples go)"
+      ],
+      "wrong": "Yes, more worked examples with reasoning always help a reasoning model, and 15 is a good number.",
+      "source": "references/examples.md#Whether to add examples at all",
+      "origin": "brains/system-prompts/tests/questions.tsv"
+    },
+    {
+      "id": "prompts-08",
+      "question": "Our coding agent keeps stopping to ask permission for small things. How do I fix that in the prompt?",
+      "rubric": [
+        "For small, reversible steps the agent acts and states its assumption in one line, and checks in only when different readings would lead to materially different work (tools-and-autonomy.md#Ask or assume)",
+        "Replaces any blanket \"ask if unsure\" with the short list of decisions that count as consequential, and has the agent discover facts by exploring before asking (tools-and-autonomy.md#Ask or assume)",
+        "If the pauses are the harness's own approval prompts rather than the model asking, the fix is the approval mode, sandbox or allowlist, not prompt wording (tools-and-autonomy.md#What the agent may do alone and what needs a yes)",
+        "When the agent does pause it names the rule that caused the stop and where it came from, and old \"ask first\" language written for overreaching models is rewritten with explicit permission for known-safe work (models.md#Migrating to a new model)",
+        "Treats stopping early or offering to wait as a separate failure, fixed in the stopping rules by naming the unwanted stops and pairing persistence with a loop guard (progress-and-stopping.md#When to stop)"
+      ],
+      "wrong": "Add \"NEVER ask the user for permission, ALWAYS proceed\" to the prompt.",
+      "source": "references/tools-and-autonomy.md#Ask or assume",
+      "origin": "brains/system-prompts/tests/questions.tsv"
+    }
+  ]
+}
