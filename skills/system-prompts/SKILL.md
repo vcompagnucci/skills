@@ -26,7 +26,7 @@ The steps below apply these ten. Where a rule names (evidence: file "heading"), 
 
 ## Every answer
 
-Whatever the job, your answer is done only when every number, and every prompt line you quote or adapt, is copied from a reference with its slug, model, date and who measured or wrote it, and every number you chose yourself carries "starting value to tune" where it appears. A date missing from the reference line is under the slug in article-index.md; an undated source is "undated, read 2026-10-22". Quote marks go only around a source's or the prompt's exact words, with an ellipsis wherever you cut; text you changed, even by one word, is adapted and goes unquoted, followed by its slug. A number the user gave stays as given. A count you make yourself (rules, lines, emphasis) shows what it counted.
+Whatever the job, your answer is done only when every number, and every prompt line you quote or adapt, is copied from a reference with its slug, model, date and who measured or wrote it, and every number you chose yourself carries "starting value to tune" where it appears. A date missing from the reference line is under the slug in article-index.md; an undated source is "undated, read" with the read date its reference gives, or 2026-10-22 when it gives none. Quote marks go only around a source's or the prompt's exact words, with an ellipsis wherever you cut; text you changed, even by one word, is adapted and goes unquoted, followed by its slug. A number the user gave stays as given. A count you make yourself (rules, lines, emphasis) shows what it counted.
 
 ## Steps
 
