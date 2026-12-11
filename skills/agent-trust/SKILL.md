@@ -7,7 +7,7 @@ description: Trust an AI agent's work enough to leave it alone, by Lauren Tan's 
 
 Lauren Tan (@poteto, pstack's author) said this between April and December 2026, almost all of it about coding agents, and from October also about the Grok Bot automation bots she builds for non-coders. Each step gives a coding example (her words) and a support example (this skill's application, unless marked as hers). Sources for each section are under the named heading of [`references/sources.md`](references/sources.md), where "Changed positions" lists what she revised; the newest position is the one written here. When the agent writes code, also read [`references/coding-agents.md`](references/coding-agents.md) (verification CLI, comments, pstack commands).
 
-Her frame is a **trust ladder**: low on it "you are stuck micromanaging". The rungs used here (watching every run, then approving each result, then **sampling** what already happened) are this skill's synthesis, not her words. You climb it with two things together: an agent that can **close the loop** by proving its own work, and an environment (code, tools, data, knowledge) built so it steers the agent toward the right move. Sources: "Trust is the bottleneck".
+Her frame is a **trust ladder**: low on it, you are stuck micromanaging. The rungs used here (watching every run, then approving each result, then **sampling** what already happened) are this skill's synthesis, not her words. You climb it with two things together: an agent that can **close the loop** by proving its own work, and an environment (code, tools, data, knowledge) built so it steers the agent toward the right move. Sources: "Trust is the bottleneck".
 
 ## The procedure
 

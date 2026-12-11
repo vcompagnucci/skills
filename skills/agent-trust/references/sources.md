@@ -1,6 +1,6 @@
 # Sources: every claim, dated
 
-Everything Lauren Tan (@poteto) said in public about trusting agents' work, from April to December 2026, plus the pstack 0.15.51 files that state her rules. Each claim is a paraphrase, with its date and its link. Quotes are short and only where the exact words carry the rule. Talks are machine transcripts, so lines from them are close to her words, never exact.
+What Lauren Tan (@poteto) said in public about trusting agents' work, from April to December 2026, plus the pstack 0.15.51 files that state her rules. Each claim is a paraphrase, with its date and its link. Quotes are short and only where the exact words carry the rule. Talks are machine transcripts, so lines from them are close to her words, never exact.
 
 **When two claims conflict, the newer one wins.** "Changed positions" at the end lists each conflict and the version that wins.
 
