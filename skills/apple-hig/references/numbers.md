@@ -11,13 +11,14 @@ The HIG numbers a designer reaches for most on iPhone, iPad, and Mac, grouped by
 | Body text style, size / leading (pt) | 17 / 22 | 13 / 16 |
 | App icon canvas (px) | 1024x1024, masked to a rounded rectangle | 1024x1024, masked to a rounded rectangle |
 | Image scale factors | iOS @2x and @3x, iPadOS @2x | @1x and @2x |
-| Viewing distance | iPhone a foot or two, iPad about 3 feet | 1 to 3 feet |
+| Viewing distance | iPhone a foot or two, iPad about 3 feet | at a desk, no distance given |
 
 Sources: sizes (`accessibility`, `typography`, `designing-for-games`), icon canvas (`app-icons`), scale factors (`images`), distance (`designing-for-ios`, `designing-for-ipados`, `designing-for-macos`).
 
 ## Targets and spacing
 
 - **Button hit region:** at least 44x44 pt. (`buttons`)
+- **Touch on a Mac:** controls keep their Mac size and layout; enlarge the tap target past the control's visible bounds instead. (`gestures`)
 - **Padding around interactive elements:** about 12 pt around a bezeled element, about 24 pt around the visible edges of one without a bezel. (`accessibility`, `pointing-devices`)
 - **Touch controls in games:** 44x44 pt for frequent controls, 28x28 pt for less important ones like menus. (`game-controls`)
 - **macOS image button:** about 10 px of padding between the image and the button edges, which define the clickable area. (`buttons`)
@@ -52,7 +53,7 @@ Sources: sizes (`accessibility`, `typography`, `designing-for-games`), icon canv
 - **iPad split views:** two panes, like Mail, or three, like Keynote. (`split-views`)
 - **iPhone Duo:** compact width on the outer display, regular on the inner one, and an even number of grid columns on the inner display. (`designing-for-iphone-duo`)
 - **Widget margins:** 16 pt standard, 11 pt for tighter groupings. (`widgets`)
-- **Live Activities:** a 14 pt standard margin on the Lock Screen, and a 44 pt corner radius in the Dynamic Island. (`live-activities`)
+- **Live Activities:** a 14 pt standard margin on the Lock Screen; where width is limited, as in the Dynamic Island on a landscape iPhone, compact and minimal presentations fit a 28 pt circle. (`live-activities`)
 - **iPhone widget sizes (largest screen, 430x932 pt):** small 170x170, medium 364x170, large 364x382, circular 76x76, rectangular 172x76, inline 257x26. (`widgets`)
 
 ## Counts and limits

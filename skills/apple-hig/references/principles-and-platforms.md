@@ -44,10 +44,11 @@ Apple's eight design principles, and what iPhone, iPad, Mac, games, and Mac Cata
 
 ## macOS (`designing-for-macos`)
 
-- **Use the large display to show more content in fewer nested levels, with less modality.** Keep density comfortable, since people sit about 1 to 3 feet away, often with extra displays. (`designing-for-macos`)
+- **Use the large display to show more content in fewer nested levels, with less modality.** People work at a desk on a large, high-resolution display, often extended with more displays or an iPad through Sidecar. (`designing-for-macos`)
 - **Let people resize, hide, show, and move windows, support full-screen mode, and allow personalization.** Windows should fit each work style and setup. Let people customize toolbars, configure windows, and choose interface colors and fonts. (`designing-for-macos`)
 - **Put every command people need in the menu bar.** It's how people get easy access to everything an app can do. (`designing-for-macos`)
-- **Support high-precision pointing and keyboard shortcuts.** People expect pixel-perfect selections and edits, shortcuts that speed up actions and allow keyboard-only work, and combinations of keyboard, pointing device, game controls, and Siri. (`designing-for-macos`)
+- **Support high-precision pointing and keyboard shortcuts.** People expect pixel-perfect selections and edits, shortcuts that speed up actions and allow keyboard-only work, and keyboard and pointing device first, with trackpad gestures, touch, Siri, Voice Control, and game controllers alongside. (`designing-for-macos`)
+- **Support standard gestures on trackpads and on a Mac with a touch display, without changing the layout.** People reach forward to touch the screen for brief, deliberate actions, not sustained work, so enlarge tap targets and let controls expand on touch while control size and density stay tuned for keyboard and pointer. (`designing-for-macos`, `gestures`)
 - **Expect sessions from a few minutes to hours of deep concentration, with several apps open.** People expect smooth transitions between active and inactive states as they switch apps. (`designing-for-macos`)
 
 ## Games (`designing-for-games`)
