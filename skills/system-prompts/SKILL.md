@@ -1,6 +1,6 @@
 ---
 name: system-prompts
-description: "Write, review or migrate the instructions an AI agent runs on: a system prompt, developer message, Agents SDK instructions, AGENTS.md or CLAUDE.md. Use for what the prompt holds, wording rules, procedures and escalation, few-shot examples, tool use and autonomy, progress and stopping, tone, formatting, reply language and voice agents, grounding, prompt layout, operator vs user authority, per-model differences, subagent briefs, and improving or versioning a prompt."
+description: "System prompts: write, review or migrate the instructions an AI agent runs on (system prompt, developer message, Agents SDK instructions, AGENTS.md or CLAUDE.md). Use for what the prompt holds, wording, procedures and escalation, few-shot examples, tool use and autonomy, progress and stopping, tone and formatting, reply language, voice agents, grounding, prompt layout, operator vs user authority, per-model differences, subagent briefs, and improving or versioning a prompt. Cites 335 sources."
 ---
 
 # System prompts
@@ -13,7 +13,7 @@ This skill covers the content and wording of an agent's instructions. agent-harn
 
 The steps below apply these ten. Where a rule names (evidence: file "heading"), that section holds its proof; open it only to check a rule you doubt.
 
-1. **Write only what the model can't know or gets wrong by default.** Treat it as a brilliant new employee who lacks your norms, and show the prompt to a colleague with minimal context: if they'd be confused, the model will be too. Assume it is already very smart, because every line competes with the conversation for attention. (`anthropic-prompting-best-practices`, `anthropic-skill-authoring-best-practices`)
+1. **Write only what the model can't know or gets wrong by default.** Show the prompt to a colleague with minimal context: if they'd be confused, the model will be too. Every line competes with the conversation for attention. (`anthropic-prompting-best-practices`, `anthropic-skill-authoring-best-practices`)
 2. **Cut before you add, one group at a time, re-running the same evals after each cut.** Leaner prompts scored higher at lower cost on GPT-5.6, and Anthropic cut most of Claude Code's system prompt for Claude 5 models with no measurable loss (evidence: models.md "Migrating to a new model", examples.md "Whether to add examples at all"). (`openai-gpt-5-6-prompt-guidance`, `anthropic-new-rules-context-engineering-claude-5`)
 3. **Write at the right altitude: the destination, the bar and the few decision points.** Hard-coded if-else logic breaks on the first case it didn't foresee, and vague guidance gives the model nothing to check. OpenAI's support example: "Resolve the customer's issue end to end." (`anthropic-effective-context-engineering`, `openai-gpt-5-6-prompt-guidance`)
 4. **Give each rule its reason, its positive target and, where it sets a limit, a number.** The model generalizes from the reason, and a count lets it check its own draft (evidence: instructions.md "Say what you want and why"). (`anthropic-prompting-best-practices`)
@@ -37,7 +37,12 @@ Pick the job and do its steps in order. At each step open only the files it name
 2. Draft from the skeleton: identity line, goal and finish line, deployment context (anatomy.md). Add a rule only for a gap from step 1, worded per instructions.md. Done when every line answers a listed gap or states a fact the model can't know.
 3. Write the procedures and the escalation (procedures.md). Done when every request type the user named, plus the highest-volume and highest-handover types in their data (procedures.md "Start from what you already have"), has a procedure with a trigger, steps and a concrete exit, and every escalation trigger is countable and carries the words to say, written out as the agent will say them (a `{{...}}` slot may fill a fact inside that sentence, not replace it).
 4. Set the policies the agent applies on every turn, opening only the files this agent needs. Always: its honest exits (grounding.md). When it calls tools or works over several steps: tool use and asking (tools-and-autonomy.md), updates and stopping (progress-and-stopping.md). Tone, length and format: voice-and-output.md for a text surface, voice-agents.md for a spoken one. Reply language: language.md, only when the task names more than one language or a market where users write in another. Done when the draft holds the exact sentences for "I don't know", out of scope, and a failed or empty tool result (rule 9), plus the lines each file you opened calls for.
-5. Check the draft against the target model's section in models.md (skip the other families; if the user names no model, skip models.md and list the model check as open) and rule-sets.md "Treat rules as a budget" (one rule per separate demand). Done when the always-on prompt holds fewer than 40 rules (rule 7), or you moved procedures into loaded skills and show the count after the move; every number in the draft, in digits or in words (twice, three turns, two-sentence), is a source's (slug in a list right after the draft, keyed to the line) or carries [starting value to tune] at that spot; the draft meets rules 4, 6 and 9; every branch has an exit and every conflict a stated winner; and you have counted the lines with capitals or absolute words and rewritten all but the one or two invariants, each backed by a code check. A procedure's uppercase WHEN, IF and THEN are structure, not emphasis, and don't count.
+5. Check the draft against the target model's section in models.md (skip the other families; if the user names no model, skip models.md and list the model check as open) and rule-sets.md "Treat rules as a budget" (one rule per separate demand). Done when every box holds:
+   - [ ] The always-on prompt holds fewer than 40 rules (rule 7), or you moved procedures into loaded skills and show the count after the move.
+   - [ ] Every number in the draft, in digits or in words (twice, three turns, two-sentence), is a source's (slug in a list right after the draft, keyed to the line) or carries [starting value to tune] at that spot.
+   - [ ] The draft meets rules 4, 6 and 9.
+   - [ ] Every branch has an exit and every conflict a stated winner.
+   - [ ] You counted the lines with capitals or absolute words and rewrote all but the one or two invariants, each backed by a code check. A procedure's uppercase WHEN, IF and THEN are structure, not emphasis, and don't count.
 
 **Review an existing prompt.**
 1. Give every line one verdict: keep, rewrite, move (to a procedure, a skill, a tool definition, config or code) or delete. Open common-lines.md and match each line; a match is settled, and its "Evidence:" pointer is only for a verdict you doubt. For a line it doesn't cover, use iterate.md "Auditing an existing prompt" and instructions.md "Delete lines that change nothing", plus the topic file when one applies: rule-sets.md for conflicts, authority.md for user trust, grounding.md for sources, models.md for a model family. Done when every line of the prompt has a verdict.
@@ -88,8 +93,6 @@ What are you working on?
 └── How published production prompts (Codex, the Claude apps, Gemini CLI, ...) are built → worked-examples.md
 A coined term you don't recognize → grep glossary.md for it; a source by slug → grep article-index.md
 ```
-
-Open one reference at a time.
 
 ## Which source wins
 
