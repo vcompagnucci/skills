@@ -1,0 +1,115 @@
+{
+  "skill": "agent-evals",
+  "questions": [
+    {
+      "id": "evals-01",
+      "question": "We're writing the first test suite for our customer support agent, which can issue refunds and escalate to a human. Plan: about 40 cases from past tickets, an LLM judge that reads the agent's final reply and scores 'did it resolve the customer's issue' from 1 to 5, and each case runs 3 times in CI, passing if at least one run scores 4 or higher. Escalation cases are all 'customer asks for a human, agent should escalate'. What would you change before we rely on this?",
+      "rubric": [
+        "Grades refunds and other actions on the resulting account/ledger state checked in code (the state changed exactly as intended and nothing else did), not on what the reply claims (SKILL.md#Rules that hold at every stage)",
+        "Replaces the holistic 1-5 score with binary Pass/Fail checks, one per failure mode, using code wherever the check is objective (evaluators.md#Write the judge)",
+        "Gating cases run about 15 times and gate on pass^k (every run passes), not pass@k / best of 3, because a case failing 1 run in 20 still passes 3 of 3 most of the time (testing.md#Runs and metrics)",
+        "Adds should-not cases paired with should-do cases, especially requests that must not be escalated, because an agent that escalates everything scores perfectly on an escalate-only set (support-checks.md#Handoffs to a human)",
+        "Adds impossible or out-of-policy requests (and/or a do-nothing null agent run) so that cases whose end state equals the start state still require an observable correct behavior such as saying why or escalating (testing.md#Runs and metrics)"
+      ],
+      "wrong": "Keeps a best-of-3 (pass@k) gate or a 1-5 'resolution' score from a judge reading only the reply, treating the agent saying 'your refund is processed' as evidence it happened.",
+      "source": "references/support-checks.md#Tools and account state",
+      "origin": "new"
+    },
+    {
+      "id": "evals-02",
+      "question": "I built an LLM judge for our support agent that flags replies stating a fee, limit or refund window that contradicts policy. On 60 traces I labeled (52 OK, 8 violations) it agrees with me 94% of the time. I tuned the prompt a few times on those same 60. Can I now use it to report the policy-violation rate in production?",
+      "rubric": [
+        "Reports agreement as two numbers, failure catch rate (agreement on human Fails, TNR) and pass agreement (TPR), not overall accuracy, which a judge that passes nearly everything can score highly on an imbalanced set (evaluators.md#Measure agreement)",
+        "Says 8 violations is far too few: about 100 labels balanced between Pass and Fail, never under 30 of each, generating targeted scenarios for the rare class if needed (evaluators.md#Label)",
+        "Requires a one-time split (about 20% train examples, 40% dev for tuning, 40% test) with the test split scored once after the prompt is frozen, since tuning on the same 60 makes the number optimistic (evaluators.md#Label)",
+        "Gives each rate a 95% Wilson interval and lets the failure catch rate decide acceptance for a money/compliance mode (target about 90%, floor 80%) (evaluators.md#Measure agreement)",
+        "Notes judges tend to pass too much (high TPR, low TNR), and/or that the judge should be pinned to a dated model snapshot via the API with flip rate measured over repeated runs (judges.md#Biased judges)"
+      ],
+      "wrong": "Accepts 94% overall agreement (or Cohen's kappa against the human) as validation and uses the judge's raw flag rate as the production violation rate.",
+      "source": "references/evaluators.md#Measure agreement",
+      "origin": "new"
+    },
+    {
+      "id": "evals-03",
+      "question": "Our data-analysis agent (answers questions by writing SQL) has a 200-question test set. We ran the old prompt and the new prompt 3 times each: the old one passed 444 of 600 runs (74%), the new one 468 of 600 (78%). The 95% confidence intervals computed over the 600 runs barely overlap. My PM wants to call the new prompt better and ship. Is that justified?",
+      "rubric": [
+        "The unit of analysis is the question (case), not the run: pooling 600 runs as independent draws inflates n and makes intervals far too narrow (statistics.md#Pick the unit and the method)",
+        "Compare with an exact paired test on the same cases, counting cases where only the baseline passed versus only the candidate passed (binomial / sign test), not by comparing two separate intervals (statistics.md#Compare two versions)",
+        "Points out that with ~200 cases the smallest detectable difference is several points (detecting ~3 points needs on the order of 1,000 cases), so a 4-point gain may be within noise; if the paired test doesn't reject, declare no winner (statistics.md#Size a comparison before running it)",
+        "Mentions practical noise: don't trust differences under ~3 points from infrastructure alone, and/or more cases beat more runs once rerun noise is small (testing.md#Runs and metrics)"
+      ],
+      "wrong": "Treats the 600 runs per arm as the sample size and concludes the 4-point gain is significant because the run-level intervals barely overlap.",
+      "source": "references/statistics.md#Compare two versions",
+      "origin": "new"
+    },
+    {
+      "id": "evals-04",
+      "question": "We run an LLM judge on production support conversations to estimate how often the agent gives wrong account information. To save cost we only judge conversations where the agent called a write tool or looked up policy. In last week's batch the judge passed 80% of them, so we're reporting a 20% failure rate. On its held-out test labels the judge had TPR 0.92 and TNR 0.88. Is the 20% right?",
+      "rubric": [
+        "The rate must come from a random sample of traffic; conversations selected for writes or policy lookups are risk groups for inspection and overstate the rate because they were picked for failing more (production.md#Measure the rate)",
+        "Correct the observed pass rate for judge error with Rogan-Gladen: true pass = (p_obs + TNR - 1)/(TPR + TNR - 1), which for 0.80, 0.92, 0.88 gives 0.85 (about a 15% failure rate, not 20%) (statistics.md#Corrected production rate)",
+        "Interval via seeded percentile bootstrap resampling both the monitored verdicts and the held-out test pairs, and TPR/TNR taken from the test split, never dev (statistics.md#Corrected production rate)",
+        "Checks whether the corrected judge estimate actually beats an expert directly labeling a random sample (only in a middle band of true pass rates for a ~90/90 judge); otherwise label directly with a Wilson interval (production.md#Measure the rate)"
+      ],
+      "wrong": "Reports the raw judge fail share (20%) from the write/policy subset as the production failure rate, or corrects it with dev-split TPR/TNR.",
+      "source": "references/production.md#Measure the rate",
+      "origin": "new"
+    },
+    {
+      "id": "evals-05",
+      "question": "I want to improve our internal data agent's prompt automatically. Plan: give a coding agent the repo (agent code, eval cases including the held-out test set, and grader scripts), let it run GEPA plus its own edits for as long as it wants, and report the best score it found as the new accuracy. Anything wrong with that?",
+      "rubric": [
+        "Never report the optimizer's search score; rerun its best candidate with the normal development eval (and confirm with 3+ reruns) because the search kept its luckiest run and is biased upward (improve.md#The loop)",
+        "The held-out test set is scored once on a frozen candidate, never used during search; a change made after reading test results needs a new test set (improve.md#Freeze, then test once)",
+        "Enforce the wall in the environment, not the prompt: test cases, expected outcomes and grader code outside the agent's filesystem/network reach, with access attempts logged and those runs discarded (improve.md#Search discipline)",
+        "Set a search budget in evaluated case runs, one change per attempt in one layer, log every attempt including reverts, and stop after 2 non-improving changes in a row (improve.md#The loop)",
+        "During search only the agent changes: cases, judges, graders, timeouts, seeds and sample sizes stay frozen (improve.md#Search discipline)"
+      ],
+      "wrong": "Lets the optimizer see the test set and graders and reports its best search score as the agent's accuracy, perhaps telling the agent in the prompt not to look at the test files.",
+      "source": "references/improve.md#Search discipline",
+      "origin": "new"
+    },
+    {
+      "id": "evals-06",
+      "question": "We test our telecom support agent with simulated customers: an LLM plays the customer using our eval framework's default user-simulator prompt, conversations end when the simulator stops replying or after 8 turns, and the agent resolves 92% of them. We'd like to put '92% resolution' in the launch deck. Does that hold up?",
+      "rubric": [
+        "Rates from simulated users are for comparing versions under the same frozen simulator config, never a prevalence/resolution claim for real traffic (discover.md#Synthetic scenarios)",
+        "Read the framework's default simulator prompt: defaults can coach the agent or leak reasoning, which hides failures; and pin the simulator model snapshot and prompt, since swapping only the simulator moves scores (simulation.md#Build the simulated user)",
+        "The simulator stopping is not the agent succeeding: grade every session with the same state checks and judges, count turn-cap hits and empty simulator turns as their own outcomes, and set the cap above the longest legitimate conversation (simulation.md#Grade simulated runs)",
+        "Calibrate against real users per difficulty bin and population (and on style, e.g. share of very short turns), since simulated users are more cooperative and articulate and errors cancel in the aggregate (simulation.md#Calibrate it before trusting it)",
+        "Resolution and abandonment must come from real traffic (e.g. customers returning on the same issue within 7 days), not simulated users or satisfaction (production.md#Outcomes, not satisfaction)"
+      ],
+      "wrong": "Treats the 92% simulated resolution rate (with the simulator going silent counted as resolved) as the expected real-world resolution rate.",
+      "source": "references/simulation.md#Grade simulated runs",
+      "origin": "new"
+    },
+    {
+      "id": "evals-07",
+      "question": "Our help-center bot answers customer questions with RAG over ~600 articles. We evaluate it on 300 questions written from those articles, scoring each answer by BERTScore against a reference answer, and report mean accuracy. Scores are flat no matter what we change. How should we evaluate it instead?",
+      "rubric": [
+        "Evaluate retrieval apart from the answer (e.g. recall@k, MRR or NDCG per question type), because a wrong answer from the right article and a plausible one from the wrong article need different fixes (retrieval.md#Retrieval)",
+        "Run a gold-documents condition (hand the needed articles to the agent) to measure the retrieval loss and the ceiling generation work can reach (retrieval.md#Retrieval)",
+        "Replace BERTScore/ROUGE/cosine with correctness via code checks plus claim-by-claim faithfulness: split into atomic claims, fail if any is unsupported by the retrieved/tool content, even a true one (retrieval.md#Retrieval)",
+        "Add unanswerable questions (balanced with answerable) and score three outcomes, correct, wrong, abstained/escalated, rather than accuracy alone, which ranks a guessing agent above a careful one (retrieval.md#Abstention)",
+        "Apply product/country filters before similarity ranking, and/or note the LLM groundedness verdict flips often so it feeds a trend and review queue, not a single-run gate (retrieval.md#Retrieval)"
+      ],
+      "wrong": "Keeps a similarity metric (BERTScore, ROUGE, embedding cosine) against reference answers as the main grader and reports a single accuracy number.",
+      "source": "references/retrieval.md#Retrieval",
+      "origin": "new"
+    },
+    {
+      "id": "evals-08",
+      "question": "Our internal coding-agent benchmark is 150 bug-fix tasks taken from our open-source repos' closed issues, each graded by the repo's tests in a container with internet access. We switched to a newer model and the pass rate jumped from 41% to 63%. Runs share a pip/npm cache to save time. Should we trust the 22-point jump?",
+      "rubric": [
+        "Suspect leakage: re-run the suite once in a sealed copy (no network, no history) and compare, since newer models exploit leaks far more (sealing cut recent models' scores by 14 to 21 points) (testing.md#The test environment)",
+        "Screen passes for looked-up answers (e.g. fetching the known upstream fix) with an auditor that sees the trajectory but not the verdict, scoring those passes 0 (testing.md#The test environment)",
+        "Reset isn't isolation: concurrent trials must share no writable resource such as a package cache, and expected solutions/grader code must be out of the agent's reach, including public repos (testing.md#The test environment)",
+        "Prefer cases written after the model's training cutoff and checks with randomized values, and keep cases out of public repos (canary string), since public-data benchmarks are contaminated (improve.md#Before the first change)",
+        "Read transcripts before believing the number and/or check for evaluation awareness, rather than trusting the aggregate score (SKILL.md#Rules that hold at every stage)"
+      ],
+      "wrong": "Attributes the 22-point jump to the new model's capability because both models ran the same tasks with the same tests.",
+      "source": "references/testing.md#The test environment",
+      "origin": "new"
+    }
+  ]
+}

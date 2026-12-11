@@ -1,0 +1,114 @@
+{
+  "skill": "agent-trust",
+  "questions": [
+    {
+      "id": "trust-01",
+      "question": "Our customer support agent has twice issued a refund larger than the order total. My team lead wants to add a bold line to the system prompt ('Never refund more than the order amount') and have a human approve every refund from now on. Is that the right fix, and where should it live?",
+      "rubric": [
+        "Puts the fix as high as it holds, starting with design: the refund tool itself cannot accept an amount above the order total (SKILL.md#2. Put the fix on the highest rung that holds)",
+        "Below that, a hard check such as a schema or validator on the tool input that blocks the action and whose error message names the fix, then a replay case built from the real failure (SKILL.md#2. Put the fix on the highest rung that holds)",
+        "Ranks the system-prompt rule last, because nothing fails when the agent skips it (references/sources.md#Where a fix goes)",
+        "Rejects per-refund human approval as the place for the fix: a reviewer who must catch the same mistake every time is the problem being removed (SKILL.md#2. Put the fix on the highest rung that holds)",
+        "Treats two occurrences as a class of mistake, and requires the new check to be seen failing on the real past over-refunds before trusting it (SKILL.md#2. Put the fix on the highest rung that holds)"
+      ],
+      "wrong": "Adding the emphatic system-prompt rule plus mandatory human sign-off on every refund is the right fix.",
+      "source": "SKILL.md#2. Put the fix on the highest rung that holds",
+      "origin": "new"
+    },
+    {
+      "id": "trust-02",
+      "question": "Our coding agents keep wrapping API calls in their own ad-hoc retry helper, each with a comment explaining the workaround. There are now about a dozen copies across unrelated files. We've added 'don't write custom retry helpers' to AGENTS.md three times and they still do it. What now?",
+      "rubric": [
+        "Explains that agents copy what the codebase already shows, so the existing copies and their explaining comments are teaching the pattern and will keep spreading it (references/sources.md#The codebase is memory)",
+        "Adds a hard check (lint or CI) whose error names the fix, and adds it before cleaning up the existing copies, to stop the bleeding (SKILL.md#2. Put the fix on the highest rung that holds)",
+        "Aims for one paved path: a single correct retry primitive or API so the shortest path is the right path (SKILL.md#Rules for every case)",
+        "Reads the same workaround repeated across unrelated call sites as evidence the design is wrong, not just the agent (SKILL.md#2. Put the fix on the highest rung that holds)",
+        "Treats AGENTS.md prose and the workaround comments as soft layers that get skipped, deleting the comments instead of strengthening the rule (references/sources.md#Comments, plans and other prose)"
+      ],
+      "wrong": "Make the AGENTS.md rule more emphatic (capitals, repetition) or ask human reviewers to catch it in code review.",
+      "source": "SKILL.md#2. Put the fix on the highest rung that holds",
+      "origin": "new"
+    },
+    {
+      "id": "trust-03",
+      "question": "A coding agent finished a ticket and replied: 'Fixed the checkout discount bug. CI is green and the whole suite passes.' I'm about to merge. What should I ask for first, and what should I set up so I'm not asking every time?",
+      "rubric": [
+        "Says a green build and a passing suite are reports, not proof: the work is verified only once it ran in the real system and was right (SKILL.md#3. Prove the work, every time)",
+        "Asks for concrete artifacts: the failing check before and the passing one after, a recording or screenshots of the discount applied in the running app, and the same check run again on main after merge (references/coding-agents.md#Proof by type of change)",
+        "Puts the finish condition in the first prompt as a check that can pass or fail, with replies carrying exact commands and outputs and saying 'inconclusive' when a check couldn't run (SKILL.md#3. Prove the work, every time)",
+        "Has an agent other than the author check the work (SKILL.md#3. Prove the work, every time)",
+        "Gives the agent its own way to launch and drive the app (a committed CLI plus a map of how users reach each feature) so proof becomes routine (references/coding-agents.md#The verification skill)"
+      ],
+      "wrong": "A green CI run with all checks passing is enough evidence to merge.",
+      "source": "SKILL.md#3. Prove the work, every time",
+      "origin": "new"
+    },
+    {
+      "id": "trust-04",
+      "question": "We built a support agent that can issue account credits and close tickets. It handled a dozen demo conversations well, so next week we plan to run it unattended with a $50 credit cap, set to run for 8 hours each night. What's missing?",
+      "rubric": [
+        "Requires four conditions before autonomy: someone did or watched the task by hand, the agent has the tools and signals a person uses, every stage proves its work and can stop the line, and someone read transcripts and turned repeated failures into tools, checks or replay cases (SKILL.md#4. Raise autonomy only when it is earned)",
+        "Names support stop-the-line cases that hand off to a person: identity can't be confirmed, the request is outside policy, the action can't be undone (SKILL.md#4. Raise autonomy only when it is earned)",
+        "Says the brief must name the goal, a pass/fail finish condition, permissions and an escape hatch, and that '8 hours a night' is a duration, not a finish condition (SKILL.md#4. Raise autonomy only when it is earned)",
+        "Closes the loop first: the agent reads the account back after each credit, and a harness replays real past cases (not demos) and grades each result (SKILL.md#1. Close the loop first)",
+        "Keeps a decision log on long runs whose flagged items get reviewed, and until the conditions hold a person approves each result (SKILL.md#4. Raise autonomy only when it is earned)"
+      ],
+      "wrong": "A credit cap plus a nightly time limit is enough safety to run it unattended.",
+      "source": "SKILL.md#4. Raise autonomy only when it is earned",
+      "origin": "new"
+    },
+    {
+      "id": "trust-05",
+      "question": "Our coding agents now land about 80 PRs a day. I can't read them all, and I'm torn between requiring a human approval on every PR or just trusting CI. How should review work at this volume?",
+      "rubric": [
+        "Turns review into sampling: scrutinize a daily sample of what landed, or have another agent scan every result for shortcuts and regressions (SKILL.md#The gardener's routine)",
+        "Drops blocking human approval in favor of review after landing: revert, correct, add the check (references/sources.md#Loops, autonomy and review)",
+        "When the same mistake shows up across runs, fixes the environment with a constraint rather than the single PR, and leaves a one-off alone (SKILL.md#The gardener's routine)",
+        "Lets irreversible changes go without a person only where the result verifies, and keeps the human gate where it doesn't (SKILL.md#The gardener's routine)",
+        "Keeps the codebase in a state worth copying, because agents copy what is there (SKILL.md#The gardener's routine)"
+      ],
+      "wrong": "Require a human to read and approve every PR before it merges.",
+      "source": "SKILL.md#The gardener's routine",
+      "origin": "new"
+    },
+    {
+      "id": "trust-06",
+      "question": "My team wants to go from one coding agent to twenty in parallel on a legacy Rails and React app. Running it locally takes a wiki page of manual steps and there's no seed data. Right now agents just open PRs and we read the diffs. Where do we start?",
+      "rubric": [
+        "Starts with verification: until one agent can prove its own work, more agents only produce unchecked work faster, so trust one before scaling (SKILL.md#1. Close the loop first)",
+        "Gives agents the tools a person uses to run and inspect the app: a small committed CLI that launches, drives and debugs it, plus a map of every feature and how a user reaches it (references/coding-agents.md#The verification skill)",
+        "Makes the dev environment repeatable (seeded database, sample users, one way to bring it up), since a stack that is hard to inspect and control makes agents worse (references/sources.md#The verification skill)",
+        "Versions and maintains the verifier like code, and when it says green but the product is wrong, fixes the verifier (SKILL.md#1. Close the loop first)"
+      ],
+      "wrong": "Write a thorough AGENTS.md, spin up the twenty agents and keep reviewing their diffs.",
+      "source": "SKILL.md#1. Close the loop first",
+      "origin": "new"
+    },
+    {
+      "id": "trust-07",
+      "question": "I'm launching a customer support agent for a consumer lending company next month. I've drafted a 40-rule system prompt covering every mistake I can imagine, plus 12 skills, and the agent works out loan payoff amounts itself in its reply. Is this a good setup?",
+      "rubric": [
+        "Starts from zero guessed rules and skills: watch how the agent fails, add a rule only when a failure repeats, and compare runs with and without it (SKILL.md#Rules for every case)",
+        "Makes an exception for rules a law or contract imposes (disclosures, identity checks, complaint handling), which go in from day one on the highest rung that holds them, such as a tool that refuses without verified identity (SKILL.md#Rules for every case)",
+        "Moves payoff arithmetic into code or a tool that gives the same answer every time and can be rerun, leaving the agent the fuzzy work (SKILL.md#Rules for every case)",
+        "Prefers a hard check or a better tool over adding another rule (SKILL.md#Rules for every case)"
+      ],
+      "wrong": "A comprehensive upfront rule set covering every anticipated mistake is the best way to make the agent reliable.",
+      "source": "SKILL.md#Rules for every case",
+      "origin": "new"
+    },
+    {
+      "id": "trust-08",
+      "question": "Our support agent told a customer 'your refund has been processed', but the refund tool call had actually returned an error. The automated grader that replays past cases scored that reply as a pass. What do we fix?",
+      "rubric": [
+        "Closes the loop in the agent: after an action it reads the account back to confirm the change landed, and its reply names the data or tool result it relied on (SKILL.md#1. Close the loop first)",
+        "Fixes the grader too: when the verifier says green and the result is wrong, observe, diagnose and fix it, versioned like code (SKILL.md#1. Close the loop first)",
+        "Requires proof to be the tool call with its result and the account state, and when that can't be confirmed the outcome is inconclusive and goes to a person instead of a confident reply (SKILL.md#3. Prove the work, every time)",
+        "Turns this real failure into a replay case or a hard check and sees it fail on this past conversation (SKILL.md#2. Put the fix on the highest rung that holds)"
+      ],
+      "wrong": "Reword the prompt so the agent says the refund 'should be processed' instead of 'has been processed'.",
+      "source": "SKILL.md#1. Close the loop first",
+      "origin": "new"
+    }
+  ]
+}
