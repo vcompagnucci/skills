@@ -17,9 +17,6 @@ photo = [
 [tool.uv]
 # `uv sync --frozen` installs these groups, so CI's install step needs no change.
 default-groups = ["dev", "photo"]
-# numpy, scipy and opencv are slow to import the first time (Python compiles them): compile them while installing, so the
-# photo-retouch check that imports them stays well inside its 5 s budget on a fresh runner.
-compile-bytecode = true
 
 [tool.ruff]
 line-length = 120
