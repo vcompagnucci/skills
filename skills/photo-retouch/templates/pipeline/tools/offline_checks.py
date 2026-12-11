@@ -1,6 +1,6 @@
 """Runs the checks of this template that need no photo, RAW file, browser or network.
 
-Usage: .venv/bin/python tools/offline_checks.py
+Usage: .venv/bin/python tools/offline_checks.py [equivalents] [exacta] [smoke]   (no name: all three)
 
 The pipeline's own checks were written for a project with photos, and most of them stop at the first photo. This one copies
 recipe/ and tools/ to a temporary project (so nothing is written in the template), gives it the second photo entry that
@@ -29,6 +29,13 @@ from pathlib import Path
 from PIL import ImageFont
 
 PIPELINE = Path(__file__).resolve().parent.parent
+# suite name: (module of tools/, the functions of it that run). A suite is one process in check.sh, so that their imports
+# (numpy, scipy and opencv are the slow part) run on different cores.
+SUITES = {
+    "equivalents": ("equivalents_check", ("check_shifted", "check_main")),
+    "exacta": ("exacta_check", ("check_cap", "check_light", "check_brush", "check_shoulder", "check_writer")),
+    "smoke": ("smoke_check", ("main",)),
+}
 SKIPPED = (
     "equivalents_check.check_fit (about 30 s)",
     "exacta_check.check_photo (needs a photo, a style reference and pymatting)",
@@ -57,36 +64,25 @@ def builtin_font_when_missing() -> None:
     ImageFont.truetype = fallback
 
 
-def main() -> int:
+def main(names: list[str]) -> int:
+    unknown = [name for name in names if name not in SUITES]
+    if unknown:
+        print(f"no such suite: {', '.join(unknown)}; the suites are {', '.join(SUITES)}", file=sys.stderr)
+        return 2
     builtin_font_when_missing()
+    failed = []
     with tempfile.TemporaryDirectory(prefix="pipeline-offline-") as temp:
         project = Path(temp)
         stage(project)
         sys.path[:0] = [str(project / "recipe"), str(project / "tools")]
         photos = importlib.import_module("photos")
         photos.PHOTOS.setdefault("PHOTO_B", copy.deepcopy(photos.PHOTOS["PHOTO_A"]))  # equivalents_check needs two
-        equivalents_check = importlib.import_module("equivalents_check")
-        exacta_check = importlib.import_module("exacta_check")
-        smoke_check = importlib.import_module("smoke_check")
-        suites = (
-            (equivalents_check, (equivalents_check.check_shifted, equivalents_check.check_main)),
-            (
-                exacta_check,
-                (
-                    exacta_check.check_cap,
-                    exacta_check.check_light,
-                    exacta_check.check_brush,
-                    exacta_check.check_shoulder,
-                    exacta_check.check_writer,
-                ),
-            ),
-            (smoke_check, (smoke_check.main,)),
-        )
-        failed = []
-        for module, checks in suites:
-            print(f"-- {module.__name__}")
-            for run in checks:
-                run()
+        for name in names or SUITES:
+            module_name, checks = SUITES[name]
+            module = importlib.import_module(module_name)
+            print(f"-- {module_name}")
+            for check in checks:
+                getattr(module, check)()
             failed += module.failed
     for line in SKIPPED:
         print(f"skipped: {line}")
@@ -98,4 +94,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

@@ -80,7 +80,11 @@ if [ $# -eq 0 ]; then
   steps+=("hig_page tests::$(line python3 -I skills/apple-hig/scripts/tests/test_hig_page.py)")
   steps+=("photo_guard tests::$(line python3 -I skills/photo-retouch/scripts/tests/test_photo_guard.py)")
   # The packages of the photo-retouch template (numpy, scipy, opencv, ...) come with `uv sync --frozen`, as the `photo` group.
-  steps+=("photo-retouch offline::$(line "$venv_python" -I "$templates/pipeline/tools/offline_checks.py")")
+  # One step for each of its three suites: numpy, scipy and opencv are slow to import on a fresh runner, and three processes
+  # import them on three cores.
+  for suite in equivalents exacta smoke; do
+    steps+=("photo-retouch $suite::$(line "$venv_python" -I "$templates/pipeline/tools/offline_checks.py" "$suite")")
+  done
 fi
 
 if [ ${#steps[@]} -eq 0 ]; then
