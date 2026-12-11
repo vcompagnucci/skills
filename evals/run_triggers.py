@@ -247,8 +247,10 @@ def report(cases: list[dict], runs: dict[str, list[Run]], k: int) -> int:
     total = [flag for flags in by_skill.values() for flag in flags]
     print(f"  {'all':<16} {sum(total)}/{len(total)}")
     done = [r for rs in runs.values() for r in rs]
+    ran_out = [r for r in done if r.cost]
     print(
-        f"{len(done)} runs, {sum(r.cost for r in done):.2f} USD at list price, {sum(r.seconds for r in done) / 60:.1f} min of runs"
+        f"{len(done)} runs, {sum(r.seconds for r in done) / 60:.1f} min of runs; the {len(ran_out)} that ran to the end cost "
+        f"{sum(r.cost for r in ran_out):.2f} USD at list price (a run stopped at its skill call reports no cost)"
     )
     errors = [r for r in done if r.ended == "error"]
     for r in errors:

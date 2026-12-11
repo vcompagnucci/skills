@@ -48,7 +48,7 @@ python3 evals/run_triggers.py --json /tmp/runs.json # also write every run, with
 - It reads `--output-format stream-json` for a `Skill` tool call and stops the run at the first one of this repo's skills. A run that makes 8 tool calls without one, or takes over 240 s, is cut off.
 - A case with `expect` passes a run when the first of this repo's skills the run called is `expect` or an `accept`. A case with `expect: null` passes when none of this repo's skills was called; any other installed skill is listed in parentheses and does not fail it. pass@k counts a case when at least one of its k runs passed, pass^k when all did. The exit code is 1 when a case fails pass@k.
 - It never uses `--dangerously-skip-permissions`. It passes `--permission-mode default` and `--tools` with a read-only list, because your own settings may allow Bash and a trigger test must not run commands. Fewer tools than a normal session means the test is not a perfect copy of one.
-- A run costs about 0.05 to 0.10 USD at list price. `python3 -I evals/test_run_triggers.py` tests the runner's parsing and verdicts offline, and CI runs it.
+- A run that ends at its skill call costs little and reports no cost. One that answers without a skill runs to the end: about 0.19 USD at list price on the first run (8 of 27 cases), and the report adds up only those. `python3 -I evals/test_run_triggers.py` tests the runner's parsing and verdicts offline, and CI runs it.
 
 ## License
 

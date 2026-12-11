@@ -3,8 +3,9 @@
 
     python3 -I .claude/lint_skills.py [ROOT]
 
-ROOT (default: the repo root) is the folder that holds skills/, README.md and evals/. Every error is one line,
-`error  PATH: MESSAGE`, and the exit code is 1 when there is any.
+ROOT (default: the repo root) is the folder that holds skills/, README.md and evals/. Every error starts a line,
+`error  PATH: MESSAGE`, and the exit code is 1 when there is any. The error of a "Which source wins" section is followed by
+its diff, on the lines below.
 
 - Each skills/NAME/SKILL.md has frontmatter with a `name` equal to its folder NAME and a non-empty `description`.
 - Each relative link in a SKILL.md and in README.md points at a file or folder that exists. Links with a scheme
