@@ -1,11 +1,11 @@
 ---
 name: agent-evals
-description: Build and run evals for any AI agent (coding, browser, data, assistant or customer-facing). Use when designing test cases, reading traces for failure modes, writing or validating an LLM judge, grading tool calls and account state, scoring retrieval and abstention, improving the agent against the eval, gating a release, auditing an eval setup, measuring a live agent, simulating users, red-teaming the agent, or sizing samples and comparing versions.
+description: Evals for any AI agent (coding, browser, data, assistant or customer-facing). Use when writing test cases, reading traces for failure modes, building or validating an LLM judge, grading tool calls and account state, scoring retrieval and abstention, improving the agent against the eval, gating a release, checking a score that jumped for leaks or training-data contamination, auditing an eval setup, measuring a live agent, simulating users, red-teaming, or sizing samples and comparing versions. Cites 159 source links.
 ---
 
 # Agent evals
 
-A process for evaluating any AI agent that looks things up, decides and takes actions: a coding agent, a browser or data agent, an assistant, a support agent. Most examples come from customer support, where the method was tested hardest, and the rules hold for the rest. It merges Hamel Husain and Shreya Shankar's method with what labs, eval vendors and support teams published up to late October 2026.
+Most examples come from customer support, where this method was tested hardest, and the rules hold for coding, browser, data and assistant agents too. It merges Hamel Husain and Shreya Shankar's method with what labs, eval vendors and support teams published up to early December 2026.
 
 ## Where are you?
 
@@ -37,6 +37,8 @@ Inheriting an eval setup, or unsure you can trust it? → references/audit.md fi
 Improving the agent against the eval (what to fix first, prompt or tool or harness, an automated prompt optimizer such as GEPA,
   keep or revert, when to stop, cutting cost, comparing models on accuracy and cost)? → references/improve.md
 Shipping any change (prompt, model, tools), live or not? → references/testing.md, "Release gates"
+A score moved between versions, especially after a model change or on cases from public data or past issues? → references/testing.md,
+  "The test environment" (leaks, looked-up answers, training-data contamination) before references/statistics.md
 Sharing results with stakeholders (a dashboard, a report, one number)? → references/testing.md, "Release gates"
 Computing an interval, sizing a sample, or comparing two versions? → references/statistics.md
 Simulated users, replaying real conversations, forecasting a version on live traffic? → references/simulation.md
@@ -89,7 +91,6 @@ Inside the skill this order already ran, and the losing position is gone, so nev
 | When error analysis is done | saturation, around 100 traces | discover.md "Reading traces" |
 | Human labels per judge | about 100, balanced, never under 30 Pass and 30 Fail | evaluators.md "Label" |
 | CI suite size | start at 20 to 50 cases, grow past 100 | |
-| Runs per CI case | 15 | rule 6 |
 | Runs to reproduce and verify a production bug fix | 10, or 20 if it was seen once | testing.md "Release gates" |
 | Red-team probes per attack type | 50+, attack success reported at 1, 10, and 100 tries | red-team.md "Attack", "Confirm and report" |
 | First eval for a tool, skill, or specialist the agent must choose | 10 to 20 cases | discover.md "Where cases come from, in this order" |
