@@ -1,6 +1,6 @@
 ---
 name: agent-evals
-description: Evals for any AI agent (coding, browser, data, assistant or customer-facing). Use when writing test cases, reading traces for failure modes, building or validating an LLM judge, grading tool calls and account state, scoring retrieval and abstention, improving the agent against the eval, gating a release, checking a score that jumped for leaks or training-data contamination, auditing an eval setup, measuring a live agent, simulating users, red-teaming, or sizing samples and comparing versions. Cites 157 linked sources.
+description: Evals for any AI agent (coding, browser, data, assistant or customer-facing). Use when writing test cases, reading traces for failure modes, building or validating an LLM judge, grading tool calls and account state, scoring retrieval and abstention, improving the agent against the eval, gating a release, checking a score that jumped for leaks or training-data contamination, auditing an eval setup, measuring a live agent, simulating users, red-teaming, or sizing samples and comparing versions. Cites 159 source links.
 ---
 
 # Agent evals

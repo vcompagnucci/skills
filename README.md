@@ -20,7 +20,7 @@ Plugin skills are namespaced, so you call them as `/vcompagnucci:agent-evals`, `
 ## Agents
 
 - **[agent-harness](./skills/agent-harness/SKILL.md).** The loop, tools, state and human handoffs around any agent, and when to buy one instead.
-- **[agent-evals](./skills/agent-evals/SKILL.md).** Evals from the first traces to production, on Hamel Husain and Shreya Shankar's method. 157 linked sources.
+- **[agent-evals](./skills/agent-evals/SKILL.md).** Evals from the first traces to production, on Hamel Husain and Shreya Shankar's method. 159 source links.
 - **[agent-security](./skills/agent-security/SKILL.md).** Keeping an agent that reads untrusted text and calls tools from being turned against its users. 321 sources.
 - **[system-prompts](./skills/system-prompts/SKILL.md).** Writing, reviewing and migrating the system prompt and instruction files an agent runs on. 330 sources.
 - **[agent-trust](./skills/agent-trust/SKILL.md).** Lauren Tan's method for trusting an agent's work enough to leave it alone. She built it on coding agents and her automation bots, and the skill also applies it to support agents. 88 claims, each with its source, and where she changed her mind the newest position wins.
