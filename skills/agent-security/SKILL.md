@@ -15,7 +15,7 @@ The 13 rules below are headlines. The controls that carry them (what to strip fr
 
 1. **Route.** Pick every branch below that the question touches. Designing, reviewing or setting up an agent touches threat-model.md plus the branch of each door and each power the agent has: who can trigger it, what it reads, which tools and accounts it holds, what needs approval, where data can leave.
 2. **Open** each of those references, one at a time, and take the controls from them.
-3. **Done** when every control you recommend names the reference section it came from, and every number names its model, benchmark, attack budget, date and who ran it. **Never quote an attack rate from memory.**
+3. **Done** when every control you recommend names the reference section it came from, and every number names its model, benchmark, attack budget, date and who ran it. **Never quote an attack rate from memory.** On the same 40 coding scenarios, Opus 5 broke on 2.68% or 88.92% of attempts depending on the attacker (models.md, "How to read any robustness number").
 
 ```
 Branch → reference
