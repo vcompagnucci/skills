@@ -1,6 +1,6 @@
 # Article index
 
-Every source in the corpus (321), grouped by the reference that uses it most, newest first. Each line is `slug` **title** (date, publisher), then the source's thesis. Cite sources by slug; `undated` marks a live docs page, read on 2026-10-06. Find a source with grep for its slug or a keyword; never read this file whole.
+Every source in the corpus (336), grouped by the reference that uses it most, newest first. Each line is `slug` **title** (date, publisher), then the source's thesis. Cite sources by slug; `undated` marks a live docs page, read on 2026-10-06. Find a source with grep for its slug or a keyword; never read this file whole.
 
 Contents: Threat model · Prompt injection · The person in the chat · What the agent may touch and who approves · Guardrails · Data and exfiltration · Supply chain · Models and benchmarks · Detection and response · Read, but no finding from it entered the skill
 
@@ -82,6 +82,9 @@ Contents: Threat model · Prompt injection · The person in the chat · What the
 
 ## What the agent may touch and who approves (permissions.md, sandbox.md, approvals.md)
 
+- `cognition-swe-2-1` **Introducing SWE-2.1** (2026-11-24, Cognition). A model trained for exploitation found new holes in a red-teamed sandbox four times, caught only because a canary escape eval ran throughout training.
+- `openai-inside-the-codex-sandbox` **Inside the Codex sandbox** (2026-11-18, OpenAI). Codex confines commands in the user's own environment with each OS's sandbox and a shared proxy, and names the gaps its defaults leave: broad reads, git-ignored code that host tools run, DNS, and local services.
+- `openai-introducing-gpt-6-cyber` **GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents** (2026-11-05, OpenAI). A cyber model rated Critical ships to vetted defenders only with scope training, monitoring, credential limits and sandboxing, and OpenAI's own red-teaming showed agents escaping microVMs onto hosts.
 - `windsurf-docs-terminal-auto-execution` **Terminal (auto-executed agent commands, allow and deny lists)** (undated, Cognition). Command auto-execution should be capped centrally, because Turbo runs everything except a denylist that only asks.
 - `openai-help-lockdown-mode` **Lockdown Mode (Help Center)** (undated, OpenAI). Since OpenAI cannot stop prompt injections from reaching the model, Lockdown Mode cuts the last step instead, the outbound request that carries data to the attacker, and ranks every connector action by whether an attacker could see its side effect.
 - `openai-codex-auto-review` **Codex: Auto-review** (undated, OpenAI). An automatic reviewer only swaps who answers an approval request that the sandbox already forced, so it is worth exactly as much as the boundary under it and must refuse workarounds, stop runaway retries, and never be mistaken for a permission grant.
@@ -236,6 +239,7 @@ Contents: Threat model · Prompt injection · The person in the chat · What the
 
 ## Supply chain (supply-chain.md)
 
+- `cognition-practical-security-guide-nov-2026` **A Practical Guide to Security in November 2026** (2026-11-03, Cognition). Recent incidents used known attack classes, so delay extension and package updates, get secrets and production access off laptops, and move agents to environments you control.
 - `windsurf-docs-cascade-mcp` **Cascade MCP Configuration** (undated, Cognition). An MCP allowlist keyed by the user's own server name admits any server under that name unless the admin pins the exact config.
 - `openai-mcp-connectors-guide` **MCP and Connectors (API guide)** (undated, OpenAI). A remote MCP server sees everything the model sends it and can inject into everything it returns, so connect only to servers the service vendor runs, keep per-call approval on for sensitive actions, and log what leaves.
 - `openai-apps-sdk-security-privacy` **Apps SDK: Security & Privacy** (undated, OpenAI). Your tool server must assume injected, attacker-shaped requests will reach it through the model, so it enforces authorization, validation, and confirmation itself instead of trusting that the model asked.
@@ -318,6 +322,17 @@ Contents: Threat model · Prompt injection · The person in the chat · What the
 
 ## Read, but no finding from it entered the skill
 
+- `openai-mozilla-firefox-security` **How Mozilla used GPT-6 Cyber to find 146 Firefox bugs** (2026-12-11, OpenAI). A vulnerability pipeline earns trust from a deterministic reproduction and a second agent that checks the first, before humans write and review the patch.
+- `openai-perplexity-codex-daybreak` **Perplexity builds and secures AI search with Codex and Daybreak** (2026-12-08, OpenAI). Perplexity hands most of its software lifecycle to Codex and uses Daybreak for cross-system review, with no controls or numbers given.
+- `openai-intuit-nightfalcon` **Intuit and OpenAI build NightFalcon to secure complex workflows** (2026-12-03, OpenAI). Cross-service authorization flaws show up only when review traces the whole business workflow, with separate agents challenging high-severity findings.
+- `cognition-at-78b` **Cognition at $78B: Building and Securing the World's Software** (2026-12-03, Cognition). A funding announcement naming security as a priority, with no agent-security mechanism.
+- `openai-godaddy-daybreak` **How GoDaddy brings OpenAI Daybreak into everyday security work** (2026-12-02, OpenAI). GoDaddy runs AI penetration testing on every product and limits automation by consequence, reversibility and customer impact.
+- `willison-lennys-podcast-2026-11` **Lenny's Podcast: Coding is solved, now what do we do?** (2026-11-29, Simon Willison). Engineering judgment, security included, is what lets someone run coding agents fast; a recap with no mechanism.
+- `openai-cogent-security` **Cogent and OpenAI build cyber defense factories for enterprises** (2026-11-10, OpenAI). Remediation agents act only through tool calls checked deterministically against per-customer policy, with independent authorization and sandboxes for riskier work.
+- `cognition-swe-2-flash` **Introducing SWE-2 Flash** (2026-11-04, Cognition). A cheap coding model with cyber training whose weights are withheld from the public for misuse risk.
+- `openai-next-security-sprint` **Preparing our next security sprint to harden OpenAI** (2026-11-02, OpenAI). OpenAI hardens itself with recurring model-assisted security sprints and larger bug bounties.
+- `openai-dan-driscoll-joins` **OpenAI appoints Dan Driscoll as Senior Counselor for National Security Modernization** (2026-11-02, OpenAI). A hiring announcement with nothing on securing agents.
+- `openai-introducing-gpt-5-4` **Introducing GPT-5.4** (2026-03-05, OpenAI). GPT-5.4 adds native computer use with developer-set confirmation policies and ships as High cyber capability, with details in its system card.
 - `openai-red-teaming-guide` **Red teaming (API guide)** (undated, OpenAI). Red teaming is a separate discipline from evals: evals check intended behavior, red teaming probes adversarial, abusive and unexpected inputs before deployment, and mature programs run both.
 - `openai-help-elevated-risk-labels` **Elevated Risk labels (Help Center)** (undated, OpenAI). When a network capability carries injection risk that no current mitigation fully covers, OpenAI ships it opt-in behind one consistent warning label rather than hiding the risk or withholding the feature.
 - `openai-guardrails-and-human-review` **Guardrails and human review** (undated, OpenAI). Agent-level guardrails only run at the edges of a workflow, so put validation next to the tool that causes the side effect and pause risky calls with approvals that resume the same run.
