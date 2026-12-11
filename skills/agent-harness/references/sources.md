@@ -1,6 +1,6 @@
 # Sources
 
-Checked on 2026-10-01; the deep pass of 2026-10-05 is in sources-deep-pass.md.
+The newest source is dated 2026-11-04; the last search for new sources ran on 2026-12-11 and found none. The deep pass of 2026-10-05 is in sources-deep-pass.md.
 
 ## Anthropic and OpenAI
 
@@ -15,7 +15,7 @@ Most rules come from Anthropic's and OpenAI's own posts, docs, cookbooks and cod
 - OpenAI: Agents API [functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions), [sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions), and [multi-agent](https://developers.openai.com/api/docs/guides/agents-api/multi-agent) (2026-09-10), [openai-agents-python #5240](https://github.com/openai/openai-agents-python/pull/5240) (2026-09-29, sibling results on resume), and Codex PRs [#49441](https://github.com/openai/codex/pull/49441) and [#49880](https://github.com/openai/codex/pull/49880) (2026-09-30 and 10-01, terminal errors, turn-scoped approvals).
 
 - Cost and caching: Anthropic's prompt-caching posts and cookbooks (static first, compaction that keeps the cache) and OpenAI's spend-controller cookbook (per-run budgets).
-- OpenAI tooling change used in build-or-buy.md: the visual workflow builder winds down by 2026-11-30 ([deprecations](https://developers.openai.com/api/docs/deprecations)).
+- OpenAI tooling change used in build-or-buy.md: Agent Builder, its visual workflow builder, shut down on 2026-11-30 (notice 2026-06-03), replaced by the Agents SDK or ChatGPT Workspace Agents ([deprecations](https://developers.openai.com/api/docs/deprecations), checked 2026-12-11).
 
 ## Corrected and added on 2026-10-05
 

@@ -10,7 +10,7 @@ From most done for you to least:
    - **3b. The SDK's loop inside a durable workflow engine** (Temporal, Restate). The engine records each model call and tool call, and a run starts from a message, an approval, a timer, or a webhook. When it beats Postgres alone: state.md, "Where the answer depends on the case".
 4. **Your own loop on the raw API** (Messages API, Responses API). You write everything.
 
-Visual workflow builders sit outside this list. OpenAI is shutting its own down on 2026-11-30 and moving those workflows to its SDK, because a workflow that has to keep running belongs in code.
+Visual workflow builders sit outside this list. OpenAI shut its own, Agent Builder, on 2026-11-30 and points its users to the Agents SDK or ChatGPT Workspace Agents. A workflow that has to keep running belongs in code.
 
 ## Choosing
 
