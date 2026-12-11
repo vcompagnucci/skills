@@ -1,6 +1,6 @@
 ---
 name: agent-harness
-description: Build the harness around an AI agent. Use when choosing to build or buy one (Managed Agents, Agents API, a vertical vendor such as a CX platform), or designing its loop and stop conditions, retries, timeouts and streams, durable state, sessions and webhooks, versions, model changes and cost, pausing for a human, a takeover or a cancel, tools and what they return, context, the knowledge base and caching, compaction, memory across conversations, or splitting work across agents.
+description: The harness around an AI agent. Use when choosing to build or buy one (Managed Agents, Agents API, a CX platform or other vertical vendor), or designing its loop and stop conditions, failures and retries, state that lets a run resume after a crash or a pause, versions, models and cost, a person approving, taking over or cancelling, tools, context, the knowledge base and caching, compaction, memory across conversations, or splitting work across agents. Cites 202 linked sources.
 ---
 
 # Agent harness
@@ -11,12 +11,12 @@ The harness is everything around the model that makes it an agent: the loop, wha
 
 ```
 Do you have a harness yet?
-├── No → references/build-or-buy.md first. A vendor may already do most of what follows.
+├── No → references/build-or-buy.md first.
 │   └── Building it yourself (option 3 or 4) → loop.md, failures.md, state.md, tools.md, humans.md, in that order. Move to the next file only when every bullet in the current one is built or ruled out for this agent; open the others when a measured failure points there.
 └── Yes → What are you changing?
     ├── Turns, endings, step caps, the turn budget, mid-turn messages, concurrency limits, back-office runs longer than one window → references/loop.md
     ├── Retries, timeouts, streams, reconnecting, failover, refusals → references/failures.md
-    ├── Sessions, the log, checkpoints, webhooks, hooks versus checks, runs in flight, realtime → references/state.md
+    ├── Sessions, the log, checkpoints and resuming after a crash, webhooks, hooks versus checks, runs in flight, realtime → references/state.md
     ├── Versions, rolling out by traffic share or by scope, model changes, model routing, latency, cost, spend caps → references/operations.md
     ├── Pausing for a person or an approval, escalation, a person taking over, cancelling, when a conversation ends → references/humans.md
     ├── Which tools, their descriptions and arguments, what they return, MCP, handles and tasks that carry state across calls → references/tools.md
@@ -49,7 +49,7 @@ Inside the skill the newest position already won: answer with it. The losing one
 
 ## Rules that hold everywhere
 
-1. **Start with one agent, the fewest tools, and a short prompt. Add a piece only for a failure you observed and can measure.** Every piece encodes an assumption about what the model can't do, and both vendors watched pieces that helped one model become dead weight on the next (context resets, todo reminders, "be thorough"). At each model change, try removing pieces one at a time.
+1. **Start with one agent, the fewest tools, and a short prompt. Add a piece only for a failure you observed and can measure.** Both vendors watched pieces that helped one model become dead weight on the next (context resets, todo reminders, "be thorough"). At each model change, try removing pieces one at a time.
 2. **Code holds the authority; the model proposes.** Anything that must happen every time (an identity check, a policy check, a mandatory notice, who owns the conversation after a handoff) is code around the loop or inside the tool, never an instruction. An instruction followed 99 times in 100 still fails once.
 3. **Identity and scope come from the run, never from a tool argument the model fills.** The harness attaches the authenticated user id (the customer, in a support agent), and anything else that sets scope (the account, the repo, the channel), to each call. A model that never supplies the id can't be talked into supplying someone else's.
 4. **A tool failure goes back to the model as a result that says what to do next,** never as a crash. The model can recover from "the account is locked, ask the user to verify identity", not from a stack trace.
@@ -58,4 +58,4 @@ Inside the skill the newest position already won: answer with it. The losing one
 7. **The session log is the source of truth, not the context window.** Keep an append-only log of every message, tool call, result, and approval outside the window, holding exactly what was sent and received, so replaying it rebuilds the same request. Compaction and trimming are views over it, so a bad summary loses nothing permanently, and evals, debugging, and resuming read the same log.
 8. **Version the whole bundle and pin it.** Prompt, model snapshot, effort level, skill versions, tools, the knowledge-base snapshot, harness code, and the exact SDK release ship together and roll back together, and every run, paused or not, finishes on the version it started on. An unpinned agent picks up edits nobody reviewed, including a help-center article someone changed this morning.
 
-A harness design or review is done when you have checked it against all eight rules and named each rule it breaks, with the reference that fixes it. Company material (the procedures, the tool list, the backoffice endpoints) belongs in a private skill.
+A harness design or review is done when it lists all eight rules, each marked holds (with the code that enforces it) or breaks (with the reference that fixes it).
