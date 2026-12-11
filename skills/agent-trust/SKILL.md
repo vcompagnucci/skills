@@ -1,13 +1,11 @@
 ---
 name: agent-trust
-description: Lauren Tan's (poteto) method for trusting an AI agent's work enough to leave it alone. She built it on coding agents and her automation bots, and this skill also applies it to customer support agents. Use when an agent repeats a mistake or you're deciding where a rule or fix should live (system design, tool limits, validators, evals, prompt or human review), giving an agent a way to prove its work, choosing what counts as proof, deciding how much an agent may do without approval, or reviewing an agent's output at volume.
+description: Trust an AI agent's work enough to leave it alone, by Lauren Tan's (poteto) method. She built it on coding agents and automation bots; this skill also applies it to customer support agents. Use when an agent repeats a mistake and you're deciding where the fix lives (design, tool limits, validators, evals, prompt, human review), giving an agent a way to prove its work, choosing what counts as proof, deciding how much it may do without approval, or reviewing agent output at volume. Cites 88 sourced claims.
 ---
 
 # Agent trust
 
-How Lauren Tan (@poteto, pstack's author) builds enough trust in AI agents to leave them alone. She said it in public between April and December 2026, almost all of it about coding agents, and from October 2026 also about the Grok Bot automation bots she builds for non-coders. This skill states each principle for **any agent** whose work someone has to trust, with two examples per step: a coding agent and a customer-facing agent (support). The general wording and the support examples apply her method. The coding examples are her own words, and so is any example marked as hers.
-
-Every claim traces to a dated source in [`references/sources.md`](references/sources.md), and each section names the heading that holds it. Where she changed her mind, the newest position is the one written here. The older one is under "Changed positions". The coding-only specifics (verification CLI, comments, plans, pstack commands) are in [`references/coding-agents.md`](references/coding-agents.md). Read that file when the agent you're trusting writes code.
+Lauren Tan (@poteto, pstack's author) said this between April and December 2026, almost all of it about coding agents, and from October also about the Grok Bot automation bots she builds for non-coders. Each step gives a coding example (her words) and a support example (this skill's application, unless marked as hers). Sources for each section are under the named heading of [`references/sources.md`](references/sources.md), where "Changed positions" lists what she revised; the newest position is the one written here. When the agent writes code, also read [`references/coding-agents.md`](references/coding-agents.md) (verification CLI, comments, pstack commands).
 
 Her frame is a **trust ladder**: low on it "you are stuck micromanaging". The rungs used here (watching every run, then approving each result, then **sampling** what already happened) are this skill's synthesis, not her words. You climb it with two things together: an agent that can **close the loop** by proving its own work, and an environment (code, tools, data, knowledge) built so it steers the agent toward the right move. Sources: "Trust is the bottleneck".
 
@@ -30,7 +28,7 @@ Sources: "Verification closes the loop", "The verification skill".
 
 ### 2. Put the fix on the highest rung that holds
 
-A correction typed into one conversation helps one run. Agents copy whatever their environment already shows them, so every repeated mistake becomes a constraint in the system or it spreads. Rungs, strongest first:
+A correction typed into one conversation helps one run. The environment is the agent's most durable memory (the codebase; for support, the knowledge base, macros and past replies), and agents copy whatever it shows them, workarounds included. So every repeated mistake becomes a constraint in the system or it spreads. Rungs, strongest first:
 
 1. **Design** makes the mistake impossible. One paved path, where the shortest path is the right path. Coding: the architecture or data structure. Support: the tool itself, such as a refund tool that can't exceed the order total, or an action that doesn't exist without a verified identity. A design that needs escape hatches, or the same workaround repeated in many places, means this rung is the one that's wrong.
 2. **A hard check** whose error message names the fix. Coding: types, lint, CI. Support: a schema or validator on tool inputs and outputs, a guard that blocks the action and says why. Write the check before cleaning up old cases, because it stops the bleeding. If the pattern is already common, the check fails only when a change adds more.
@@ -85,8 +83,6 @@ Sources: "Loops, autonomy and review".
 
 ## Rules for every case
 
-- **Make the easy thing the right thing.** Agents take the shortest path, so design the system so the shortest path is correct. The most effort goes into design, invariants and boundaries, then hard checks, then prose, and the least into human review. Sources: "Where a fix goes", "Changed positions".
-- **The environment is memory.** It's the most durable context an agent reads. In code, the codebase. For support, the knowledge base, macros and past replies it learns from. Workarounds and stale examples spread like a virus, and clean ones spread the same way. Sources: "The codebase is memory".
 - **Start with zero rules and skills.** Watch how the agent fails, add a rule or skill only when a failure repeats, and keep it only if a blinded comparison shows it helps: the same real task with and without the text, a judge that doesn't know which is which, and a prune rule set before the runs. Delete what fails, because she found extra text can make an agent worse. A hard check or a better tool beats a new rule. This covers rules guessed from expected mistakes. Sources: "Skills and rules".
 - **Rules a law or a contract imposes** (disclosures, identity checks, complaint handling) go in from day one, on the highest rung that holds them. This exception is Vito's extension for regulated support work, not something she said.
 - **Code for the mechanical, agents for the fuzzy.** Whatever can be done the same way every time (a calculation, a lookup, a format) goes in code someone can rerun. The agent chooses hypotheses, reads evidence and decides when a person is needed. When an agent keeps doing something by hand, have it write the tool it wishes it had. Sources: "Skills and rules".
