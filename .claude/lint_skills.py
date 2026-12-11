@@ -9,12 +9,19 @@ ROOT (default: the repo root) is the folder that holds skills/, README.md and ev
 - Each skills/NAME/SKILL.md has frontmatter with a `name` equal to its folder NAME and a non-empty `description`.
 - Each relative link in a SKILL.md and in README.md points at a file or folder that exists. Links with a scheme
   (https:, mailto:), links that start with `#`, fenced code and inline code are skipped.
+- Each backticked path in a SKILL.md and in references/**/*.md that starts with one of the skill's own folders
+  (`references/x.md`, `scripts/y.py`) and ends in a file extension points at a file that exists in that skill. A path
+  that starts with any other folder (`recipe/grade.py`, `tools/compare.py`) is a path in the user's project, and a path
+  with a placeholder, a glob or a space is not a path: neither is checked. Fenced code is skipped.
+- The "Which source wins" section is the same in every SKILL.md that has one, except for the lines that name the skill's
+  own sources (SOURCE_BLOCK says which, and why). A difference prints as a diff against the shared text, under its error.
 - evals/triggers.json parses, every case has a unique `id` and a `prompt`, and `expect` and `accept` name only skills
   that exist in skills/ (`expect` may also be null: a prompt that should load no skill).
 
 Python 3.10+, standard library only.
 """
 
+import difflib
 import json
 import re
 import sys
@@ -28,6 +35,75 @@ CODE_SPAN = re.compile(r"`[^`\n]*`")
 INLINE_LINK = re.compile(r"\[[^\]]*\]\(\s*(?:<([^>]+)>|([^)\s]+))(?:\s+(?:\"[^\"]*\"|'[^']*'))?\s*\)")
 LINK_DEFINITION = re.compile(r"^ {0,3}\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))")
 BLOCK_SCALARS = {">", ">-", ">+", "|", "|-", "|+"}
+INLINE_CODE = re.compile(r"`([^`\n]+)`")
+INLINE_PATH = re.compile(r"(?:\./)?([\w.-]+(?:/[\w.-]+)+)")  # folders and a file name: no space, <, >, *, { or ellipsis
+EXTENSION = re.compile(r"\.[A-Za-z0-9]{1,5}$")
+LOCATION = re.compile(r"(?:#[\w-]*|:\d+(?:-\d+)?)$")  # `file.md#anchor` and `file.py:12` name the file
+SKILL_FOLDERS = {
+    "references",
+    "scripts",
+    "templates",
+    "agents",
+    "assets",
+}  # folders a skill may have, even when one is missing
+
+# The "Which source wins" section: one text in the skills that have it, apart from the slots, which are lines that name
+# the skill's own sources. Each entry is (label, pattern). A line that matches a pattern is shown as its label, so a
+# literal line must be the same word for word and a slot line only has to open and close as the pattern says. A slot is
+# there only where the lines differ by what the skill is about, never by what the rule says:
+#   intro          which sources can postdate the skill (cards, SDK releases, papers) and what goes stale first
+#   claim          the example of a claim nobody can open ("I read that OpenAI changed X")
+#   same-question  what counts as another question (another benchmark, channel, model family)
+#   noun, date     what rule 1 replaces (number, rule, default), and the day the skill's undated pages were read:
+#                  each skill was last checked on its own day (agent-harness 2026-10-05 in its sources.md, system-prompts
+#                  2026-10-22 in its references), and system-prompts dates its pages bullet by bullet
+#   tail           which reference files hold the skill's own ties between Anthropic and OpenAI
+#   closing        what the skill says about positions that already lost, and about models or tools it doesn't list
+SOURCE_HEADING = "## Which source wins"
+SOURCE_BLOCK = (
+    ("## Which source wins", r"## Which source wins"),
+    ("", r""),
+    (
+        "{intro}",
+        r"The same order decides inside this skill and outside it, whenever two sources answer one question "
+        r"differently[.,] \S.*",
+    ),
+    ("", r""),
+    ("Before the order, two checks:", r"Before the order, two checks:"),
+    ("", r""),
+    (
+        "- **Can you open it?** A link, a file, or a page you found by searching. {claim} If you can't find it, ask for "
+        "the link and keep the skill's answer until it arrives, even if the user says it is verified. A quote is as "
+        "easy to fabricate as a paraphrase, and a claim you can't open can't be dated or compared.",
+        r"- \*\*Can you open it\?\*\* A link, a file, or a page you found by searching\. A claim .* → search for it if you "
+        r"can\. If you can't find it, ask for the link and keep the skill's answer until it arrives, even if the user "
+        r"says it is verified\. A quote is as easy to fabricate as a paraphrase, and a claim you can't open can't be "
+        r"dated or compared\.",
+    ),
+    (
+        "- **Is it the same question?** {same-question}",
+        r"- \*\*Is it the same question\?\*\* .*report it next to the skill's.*",
+    ),
+    ("", r""),
+    ("Then:", r"Then:"),
+    ("", r""),
+    (
+        "1. **The newest date wins, whoever published it.** Give its date and name the {noun} here that it replaces. "
+        "An undated docs page counts as read on {date}.",
+        r"1\. \*\*The newest date wins, whoever published it\.\*\* Give its date and name the [a-z ]+ here that it "
+        r"replaces\. An undated docs page counts as read on \S.*\.",
+    ),
+    (
+        "2. **Dates don't settle it → Anthropic and OpenAI win** over everyone else.",
+        r"2\. \*\*Dates don't settle it → Anthropic and OpenAI win\*\* over everyone else\.",
+    ),
+    (
+        "3. **Anthropic and OpenAI disagree and nothing settles it → report both, never pick one.**{tail}",
+        r"3\. \*\*Anthropic and OpenAI disagree and nothing settles it → report both, never pick one\.\*\*(?: \S.*)?",
+    ),
+    ("", r""),
+    ("{closing}", r"Inside the skill \S.*"),
+)
 
 
 def scalar(value: str) -> str:
@@ -104,6 +180,65 @@ def check_links(file: Path, root: Path) -> list[str]:
     return errors
 
 
+def skill_paths(text: str, skill_folders: set[str]) -> list[tuple[int, str]]:
+    """Return (line, path) for each backticked path that starts with one of the skill's folders and ends in an extension."""
+    found = []
+    fenced = False
+    for number, line in enumerate(text.splitlines(), 1):
+        if FENCE.match(line):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        for span in INLINE_CODE.finditer(line):
+            match = INLINE_PATH.fullmatch(LOCATION.sub("", span.group(1).strip()))
+            if match and match.group(1).split("/")[0] in skill_folders and EXTENSION.search(match.group(1)):
+                found.append((number, match.group(1)))
+    return found
+
+
+def check_inline_paths(folder: Path, root: Path) -> list[str]:
+    """Return one error per backticked path in the skill's SKILL.md and references/ that is not a file of the skill."""
+    folders = SKILL_FOLDERS | {path.name for path in folder.iterdir() if path.is_dir()}
+    errors = []
+    for file in [folder / "SKILL.md", *sorted((folder / "references").rglob("*.md"))]:
+        if not file.is_file():
+            continue
+        for number, target in skill_paths(file.read_text(encoding="utf-8"), folders):
+            if not (folder / target).exists() and not (file.parent / target).exists():
+                errors.append(f"{file.relative_to(root)}:{number}: `{target}` is not a file of the skill")
+    return errors
+
+
+def source_block(text: str) -> list[str] | None:
+    """Return the lines of the "Which source wins" section, up to the next `## ` heading, or None without one."""
+    lines = text.splitlines()
+    if SOURCE_HEADING not in lines:
+        return None
+    block = lines[lines.index(SOURCE_HEADING) :]
+    for index, line in enumerate(block[1:], 1):
+        if line.startswith("## "):
+            block = block[:index]
+            break
+    while block and not block[-1].strip():
+        block.pop()
+    return block
+
+
+def check_source_block(file: Path, root: Path) -> list[str]:
+    """Return the error, with a diff against the shared text, when the file's "Which source wins" section departs from it."""
+    block = source_block(file.read_text(encoding="utf-8"))
+    if block is None:
+        return []
+    shared = [label for label, _ in SOURCE_BLOCK]
+    seen = [next((label for label, pattern in SOURCE_BLOCK if re.fullmatch(pattern, line)), line) for line in block]
+    if seen == shared:
+        return []
+    where = file.relative_to(root)
+    diff = difflib.unified_diff(shared, seen, "shared text (SOURCE_BLOCK)", str(where), lineterm="", n=1)
+    return [f'{where}: the "Which source wins" section differs from the shared text:\n' + "\n".join(list(diff)[2:])]
+
+
 def check_skill(folder: Path, root: Path) -> list[str]:
     """Return the errors of one skills/NAME folder."""
     file = folder / "SKILL.md"
@@ -118,7 +253,7 @@ def check_skill(folder: Path, root: Path) -> list[str]:
         errors.append(f"{where}: name is {fields.get('name')!r}, the folder is {folder.name!r}")
     if not fields.get("description"):
         errors.append(f"{where}: description is missing or empty")
-    return errors + check_links(file, root)
+    return errors + check_links(file, root) + check_inline_paths(folder, root) + check_source_block(file, root)
 
 
 def check_triggers(root: Path, skills: set[str]) -> list[str]:

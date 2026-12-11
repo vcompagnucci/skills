@@ -1,0 +1,85 @@
+"""Runs the checks of this template that need no photo, RAW file, browser or network.
+
+Usage: .venv/bin/python tools/offline_checks.py
+
+The pipeline's own checks were written for a project with photos, and most of them stop at the first photo. This one copies
+recipe/ and tools/ to a temporary project (so nothing is written in the template), gives it the second photo entry that
+equivalents_check.py needs, and runs what does not read a photo:
+
+- equivalents_check.py: shifted() and main() of recipe/equivalents.py, with the fit replaced.
+- exacta_check.py: the slope cap, the light map, the brush, the shoulder and the file writer, on synthetic skin.
+- smoke_check.py: develop's box, grade() on a synthetic base, the TIFF and PNG export, and the editor's adjust().
+
+Skipped on purpose, as they need a real photo or are too slow for CI:
+- equivalents_check.check_fit: fits a master on a 1024-pixel gradient, about 30 s.
+- exacta_check.check_photo: needs a photo with a master and a style reference, and the matting (pymatting).
+- tools/editor_test/: test_server.py needs masters in editadas/ and inventoried faces; the .mjs tests need Playwright,
+  Chrome and two photos (templates/README.md, Tests).
+- recipe/develop.py itself (white balance, demosaic): reads a RAW file.
+Exit 1 when a check fails.
+"""
+
+import copy
+import importlib
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+PIPELINE = Path(__file__).resolve().parent.parent
+SKIPPED = (
+    "equivalents_check.check_fit (about 30 s)",
+    "exacta_check.check_photo (needs a photo, a style reference and pymatting)",
+    "editor_test/ (needs masters, Chrome and Playwright)",
+    "develop.py white balance and demosaic (need a RAW file)",
+)
+
+
+def stage(project: Path) -> None:
+    """Copy recipe/ and tools/ to project/, without the vendored editor libraries and the browser tests."""
+    ignore = shutil.ignore_patterns("vendor", "editor_test", "__pycache__")
+    for folder in ("recipe", "tools"):
+        shutil.copytree(PIPELINE / folder, project / folder, ignore=ignore)
+
+
+def main() -> int:
+    with tempfile.TemporaryDirectory(prefix="pipeline-offline-") as temp:
+        project = Path(temp)
+        stage(project)
+        sys.path[:0] = [str(project / "recipe"), str(project / "tools")]
+        photos = importlib.import_module("photos")
+        photos.PHOTOS.setdefault("PHOTO_B", copy.deepcopy(photos.PHOTOS["PHOTO_A"]))  # equivalents_check needs two
+        equivalents_check = importlib.import_module("equivalents_check")
+        exacta_check = importlib.import_module("exacta_check")
+        smoke_check = importlib.import_module("smoke_check")
+        suites = (
+            (equivalents_check, (equivalents_check.check_shifted, equivalents_check.check_main)),
+            (
+                exacta_check,
+                (
+                    exacta_check.check_cap,
+                    exacta_check.check_light,
+                    exacta_check.check_brush,
+                    exacta_check.check_shoulder,
+                    exacta_check.check_writer,
+                ),
+            ),
+            (smoke_check, (smoke_check.main,)),
+        )
+        failed = []
+        for module, checks in suites:
+            print(f"-- {module.__name__}")
+            for run in checks:
+                run()
+            failed += module.failed
+    for line in SKIPPED:
+        print(f"skipped: {line}")
+    if failed:
+        print(f"{len(failed)} failed: {', '.join(failed)}")
+        return 1
+    print("offline checks passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

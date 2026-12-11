@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The repo's checks, side by side: ruff and ty for the Python, oxlint for the JavaScript, and bun fmt for the JavaScript,
 # JSON, YAML and CSS (not the Markdown: it is the content of the skills). Exit 1 if any fails.
-#   bash .claude/check.sh           every tracked file (what CI runs), and the skills lint (.claude/lint_skills.py)
+#   bash .claude/check.sh           every tracked file (what CI runs), the skills lint (.claude/lint_skills.py) and the offline
+#                                   tests of the scripts and tools (never the trigger runner, which needs a login)
 #   bash .claude/check.sh FILE...   only these files, as paths from the repo root; no skills lint, which needs the whole tree
 # Needs the tools installed first: `uv sync --frozen && bun install --frozen-lockfile` (their versions are pinned in
 # pyproject.toml, package.json and the two lock files), and bun at the version in .bun-version, which is also what CI
@@ -10,8 +11,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-ruff=.venv/bin/ruff ty=.venv/bin/ty oxlint=node_modules/.bin/oxlint
-for tool in "$ruff" "$ty" "$oxlint"; do
+ruff=.venv/bin/ruff ty=.venv/bin/ty oxlint=node_modules/.bin/oxlint venv_python=.venv/bin/python
+for tool in "$ruff" "$ty" "$oxlint" "$venv_python"; do
   [ -x "$tool" ] || { echo "$tool is missing: run 'uv sync --frozen && bun install --frozen-lockfile'" >&2; exit 1; }
 done
 # bun fmt is part of bun, and its output changes between versions: a different bun would format differently from CI.
@@ -68,9 +69,18 @@ if [ ${#fmt[@]} -gt 0 ]; then
   steps+=("bun fmt::$(line bun fmt --no-script --check -- "${fmt[@]}")")
 fi
 
-# The skills lint reads SKILL.md files, the README and evals/triggers.json, which a run on a few files does not have.
+# The skills lint reads SKILL.md files, the README and evals/triggers.json, which a run on a few files does not have, and the
+# tests run what the skills ship (their scripts and templates) and the tools of this folder. None of them reaches the network,
+# reads a photo or needs a login: each one is a step with the same budget as the lint. The trigger runner (evals/run_triggers.py)
+# is not here, because it needs a logged-in claude.
 if [ $# -eq 0 ]; then
   steps+=("skills lint::$(line python3 -I .claude/lint_skills.py)")
+  steps+=("lint tests::$(line python3 -I .claude/test_lint_skills.py)")
+  steps+=("trigger runner tests::$(line python3 -I evals/test_run_triggers.py)")
+  steps+=("hig_page tests::$(line python3 -I skills/apple-hig/scripts/tests/test_hig_page.py)")
+  steps+=("photo_guard tests::$(line python3 -I skills/photo-retouch/scripts/tests/test_photo_guard.py)")
+  # The packages of the photo-retouch template (numpy, scipy, opencv, ...) come with `uv sync --frozen`, as the `photo` group.
+  steps+=("photo-retouch offline::$(line "$venv_python" -I "$templates/pipeline/tools/offline_checks.py")")
 fi
 
 if [ ${#steps[@]} -eq 0 ]; then

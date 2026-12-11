@@ -33,6 +33,23 @@ Plugin skills are namespaced, so you call them as `/vcompagnucci:agent-evals`, `
 
 - **[photo-retouch](./skills/photo-retouch/SKILL.md).** Retouching RAW portraits with classical tools, measured against the camera original, plus an optional local editor to review and export them. Working code included.
 
+## Evals
+
+`evals/triggers.json` holds the prompts that should load each skill (`expect`, with `accept` for a neighbor that is also right) and prompts that should load none (`expect: null`), with `runs` as k. `evals/run_triggers.py` runs them against Claude Code. It needs `claude` logged in, so CI does not run it, and it uses your own skills at `~/.claude/skills` or in a plugin, so it tests what you have installed (a symlink to `main` tests `main`).
+
+```bash
+python3 evals/run_triggers.py                       # every case, k from the file (3 runs each)
+python3 evals/run_triggers.py --runs 1              # one run per case
+python3 evals/run_triggers.py --case hig-tab-bar    # one case; repeat --case for more
+python3 evals/run_triggers.py --json /tmp/runs.json # also write every run, with its cost and what it loaded
+```
+
+- Each run is a fresh `nice -n 19 claude -p --model sonnet` in an empty temporary folder, so nothing but the skills can tell it what to do. At most 3 run at once, and it will not start when the 1-minute load is above 25 or free memory is under 30 %.
+- It reads `--output-format stream-json` for a `Skill` tool call and stops the run at the first one of this repo's skills. A run that makes 8 tool calls without one, or takes over 240 s, is cut off.
+- A case with `expect` passes a run when the first of this repo's skills the run called is `expect` or an `accept`. A case with `expect: null` passes when none of this repo's skills was called; any other installed skill is listed in parentheses and does not fail it. pass@k counts a case when at least one of its k runs passed, pass^k when all did. The exit code is 1 when a case fails pass@k.
+- It never uses `--dangerously-skip-permissions`. It passes `--permission-mode default` and `--tools` with a read-only list, because your own settings may allow Bash and a trigger test must not run commands. Fewer tools than a normal session means the test is not a perfect copy of one.
+- A run costs about 0.05 to 0.10 USD at list price. `python3 -I evals/test_run_triggers.py` tests the runner's parsing and verdicts offline, and CI runs it.
+
 ## License
 
 MIT, see [LICENSE](./LICENSE).
