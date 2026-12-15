@@ -36,6 +36,7 @@ Contents: What the prompt holds · Wording one instruction · Many rules in one 
 
 ## Wording one instruction (instructions.md)
 
+- `codex-prompt-gpt-6-3` **Codex model instructions for GPT-6.3 Astra (gpt-6.3-astra), with its persistent-mode instructions** (2026-12-11, OpenAI). Codex's GPT-6.3 Astra prompt runs 2,842 words against GPT-6.2's 3,973, drops its IMPORTANT and NEVER lines and its coding-style, frontend and formatting sections, and adds blocks for independent judgment, finishing the task and writing for other audiences.
 - `codex-prompt-gpt-6-2` **Codex model instructions for GPT-6.2 (gpt-6.2-astra and gpt-6.2-sol)** (2026-11-17, OpenAI). Codex ships one prompt for both GPT-6.2 tiers, longer than GPT-6.1 Sol's, with capitalized emphasis the GPT-6 prompts lacked, in its writing-style section and its rules for getting work done.
 - `anthropic-system-prompt-fable-5-2` **Claude Fable 5.2 system prompts** (2026-11-09, Anthropic). The claude.ai prompt for Fable 5.2 keeps Fable 5.1's sections (4,859 to 4,981 words, whitespace count of the two entries) but rewrites its emphasized rules in lowercase with their reasons, and moves examples into tagged user/response/rationale blocks.
 - `anthropic-system-prompt-sonnet-5-5` **Claude Sonnet 5.5 system prompts** (2026-10-27, Anthropic). The newest published app prompt (tied with Haiku 5.5) shows how Anthropic patches a production prompt: small, scoped blocks added between dated versions, not rewrites.
@@ -188,7 +189,6 @@ Contents: What the prompt holds · Wording one instruction · Many rules in one 
 
 ## Voice and output (voice-and-output.md)
 
-- `codex-prompt-gpt-6-3` **Codex model instructions for GPT-6.3 Astra (gpt-6.3-astra), with its persistent-mode instructions** (2026-12-11, OpenAI). Codex's GPT-6.3 Astra prompt runs 2,842 words against GPT-6.2's 3,973, drops its IMPORTANT and NEVER lines and its coding-style, frontend and formatting sections, and adds blocks for independent judgment, finishing the task and writing for other audiences.
 - `anthropic-system-prompt-opus-5-5` **Claude Opus 5.5 system prompts** (2026-10-27, Anthropic). Anthropic's own production prompt for its flagship model runs to several thousand words of third-person behavioral description in XML sections, with worked examples carrying a rationale for the hard judgment calls.
 - `mistral-prompting-capabilities` **Prompting (Mistral Docs)** (undated, Mistral). Good prompts are readable, parsable and familiar; avoid vague words, internal contradictions, asking the model to count, and generating more tokens than needed.
 - `openai-using-gpt-5-2-doc` **Using GPT-5.2** (undated, OpenAI). GPT-5.2 is more deliberate, more concise and more adherent than GPT-5.1, and responds best to concrete length clamps and explicit scope.
