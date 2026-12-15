@@ -188,7 +188,7 @@ Contents: What the prompt holds · Wording one instruction · Many rules in one 
 
 ## Voice and output (voice-and-output.md)
 
-- `codex-prompt-gpt-6-3` **Codex model instructions for GPT-6.3 Astra (gpt-6.3-astra), with its persistent-mode instructions** (2026-12-11, OpenAI). Codex's GPT-6.3 Astra prompt is 28% shorter than GPT-6.2's and drops its capitalized emphasis, its coding-style, frontend and formatting sections, and adds blocks for independent judgment, finishing the task and writing for other audiences.
+- `codex-prompt-gpt-6-3` **Codex model instructions for GPT-6.3 Astra (gpt-6.3-astra), with its persistent-mode instructions** (2026-12-11, OpenAI). Codex's GPT-6.3 Astra prompt runs 2,842 words against GPT-6.2's 3,973, drops its IMPORTANT and NEVER lines and its coding-style, frontend and formatting sections, and adds blocks for independent judgment, finishing the task and writing for other audiences.
 - `anthropic-system-prompt-opus-5-5` **Claude Opus 5.5 system prompts** (2026-10-27, Anthropic). Anthropic's own production prompt for its flagship model runs to several thousand words of third-person behavioral description in XML sections, with worked examples carrying a rationale for the hard judgment calls.
 - `mistral-prompting-capabilities` **Prompting (Mistral Docs)** (undated, Mistral). Good prompts are readable, parsable and familiar; avoid vague words, internal contradictions, asking the model to count, and generating more tokens than needed.
 - `openai-using-gpt-5-2-doc` **Using GPT-5.2** (undated, OpenAI). GPT-5.2 is more deliberate, more concise and more adherent than GPT-5.1, and responds best to concrete length clamps and explicit scope.
