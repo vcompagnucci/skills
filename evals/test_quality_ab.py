@@ -171,6 +171,45 @@ class RecordedPathsTest(unittest.TestCase):
         self.assertEqual(ab.read_label("/home/someone/x/notes.md", None), "(outside the plugin) notes.md")
 
 
+class TranscriptScrubTest(unittest.TestCase):
+    def test_a_transcript_is_written_without_the_home_plugin_and_scratch_prefixes(self):
+        home = Path.home()
+        with tempfile.TemporaryDirectory() as tmp:
+            scratch = Path(tmp).resolve() / "desk-run"
+            desk, plugin = scratch / "notes", scratch / "skill" / "t"
+            out = Path(tmp).resolve() / "results"
+            raw = "\n".join(
+                [
+                    json.dumps(
+                        {"type": "system", "cwd": str(desk), "plugins": [str(plugin)], "memory": f"{home}/.claude/m"}
+                    ),
+                    json.dumps(
+                        {"type": "result", "result": f"read {plugin}/skills/x/SKILL.md and {ab.REPO}/README.md"}
+                    ),
+                    f"-{str(scratch.resolve()).strip('/').replace('/', '-')}-notes",
+                ]
+            )
+            done = subprocess.CompletedProcess([], 0, stdout=raw, stderr="")
+            job = ("demo", {"id": "q1", "question": "?"}, "t", 1, plugin, desk, out)
+            real = ab.run_claude
+            ab.run_claude = lambda cmd, cwd: done
+            try:
+                ab.run_answer(job)
+            finally:
+                ab.run_claude = real
+            written = (out / "demo" / "q1" / "t1.jsonl").read_text()
+        for private in (str(home), tmp, str(Path(tmp).resolve())):
+            self.assertNotIn(private, written)
+        self.assertIn("<scratch>/notes", written)
+        self.assertIn("<plugin>/skills/x/SKILL.md", written)
+        self.assertIn("<repo>/README.md", written)
+        self.assertIn("~/.claude/m", written)
+
+    def test_the_longest_prefix_wins_and_short_roots_are_left_alone(self):
+        roots = [(Path("/a/b"), "<ab>"), (Path("/a/b/c"), "<abc>"), (Path("/"), "<root>")]
+        self.assertEqual(ab.scrub_paths("/a/b/c/x /a/b/y /z", roots), "<abc>/x <ab>/y /z")
+
+
 class SummaryTest(unittest.TestCase):
     def summary(self, verdicts, **kwargs):
         with tempfile.TemporaryDirectory() as tmp:

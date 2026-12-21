@@ -172,6 +172,19 @@ def read_label(path: str | None, plugin: Path | None) -> str | None:
     return str(rel) if rel else f"(outside the plugin) {Path(path).name}"
 
 
+def scrub_paths(text: str, roots: list[tuple[Path, str]]) -> str:
+    """Replace each absolute prefix with its placeholder, as the path is written, resolved, and dash-encoded (Claude's
+    project folders are named after the working folder with / turned into -), longest prefix first."""
+    pairs = {}
+    for root, placeholder in roots:
+        for form in (str(root), str(root.resolve()), str(root.resolve()).replace("/", "-")):
+            if len(form) > 3:
+                pairs[form] = placeholder
+    for form in sorted(pairs, key=len, reverse=True):
+        text = text.replace(form, pairs[form])
+    return text
+
+
 def parse_stream(text: str, plugin: Path | None = None) -> dict:
     meta = {"model": None, "skill_calls": [], "reads": [], "text": "", "is_error": True, "cost_usd": None}
     for line in text.splitlines():
@@ -203,7 +216,13 @@ def run_answer(job: tuple) -> str:
         return f"skip {md.parent.name}/{md.name}"
     md.parent.mkdir(parents=True, exist_ok=True)
     p = run_claude(answer_cmd(skill, q["question"], plugin), desk)
-    md.with_suffix(".jsonl").write_text(p.stdout)
+    roots = [
+        (desk.parent, "<scratch>"),
+        (Path(tempfile.gettempdir()), "<scratch>"),
+        (REPO, "<repo>"),
+        (Path.home(), "~"),
+    ]
+    md.with_suffix(".jsonl").write_text(scrub_paths(p.stdout, [*([(plugin, "<plugin>")] if plugin else []), *roots]))
     meta = parse_stream(p.stdout, plugin)
     text = meta.pop("text")
     md.with_suffix(".json").write_text(json.dumps(meta, indent=1))
@@ -300,8 +319,12 @@ def arm_label(path: Path) -> str:
 
 def git_state(path: Path) -> str:
     try:
-        sha = subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()  # noqa: S607
-        dirty = subprocess.check_output(["git", "-C", str(path), "status", "--porcelain", "."], text=True).strip()  # noqa: S607
+        sha = subprocess.check_output(
+            ["git", "-C", str(path), "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()  # noqa: S607
+        dirty = subprocess.check_output(
+            ["git", "-C", str(path), "status", "--porcelain", "."], text=True, stderr=subprocess.DEVNULL
+        ).strip()  # noqa: S607
     except (subprocess.CalledProcessError, FileNotFoundError):
         return "not in git"
     return sha + (" (with uncommitted changes)" if dirty else "")

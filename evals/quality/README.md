@@ -23,10 +23,10 @@ were made for other questions or by another judge prompt refuses the rerun, so u
 
 `arms.json` names the treatment and control as a path relative to the repo (`skills/agent-trust`), or, for a folder
 outside the repo, `path-sha256:` and a 16-hex SHA-256 prefix of its path, each with its git state. The `reads` list in
-`<arm><trial>.json` is relative to the skill's plugin folder. The raw `claude -p` transcripts (`<arm><trial>.jsonl`)
-are kept, because they are what you debug a run with, and **they contain local paths** (the home folder, the plugin
-and scratch folders, the memory folder) and the answers in full. They must stay outside the repo and out of anything
-shared as is; the `--out` guard is what keeps them out of the repo.
+`<arm><trial>.json` is relative to the skill's plugin folder. The raw `claude -p` transcripts (`<arm><trial>.jsonl`) are
+kept for debugging, with the plugin folder written as `<plugin>`, the scratch and temp folders as `<scratch>`, the repo as
+`<repo>` and the home folder as `~`. Other paths (a socket under `/tmp`, another tool's folder) stay as they were, and the
+transcripts hold the answers in full, so keep results outside the repo (the `--out` guard) and check before sharing them.
 
 ## Rubric items hit, and the length gate
 
