@@ -1,6 +1,6 @@
 ---
 name: agent-trust
-description: Trust an AI agent's work enough to leave it alone, by Lauren Tan's (poteto) method. She built it on coding agents and automation bots; this skill also applies it to customer support agents. Use when an agent repeats a mistake and you're deciding where the fix lives (design, tool limits, validators, evals, prompt, human review), giving an agent a way to prove its work, choosing what counts as proof, deciding how much it may do without approval, or reviewing agent output at volume. Cites 88 sourced claims.
+description: Trust an AI agent's work enough to leave it alone, by Lauren Tan's (poteto) method. She built it on coding agents and automation bots; this skill also applies it to customer support agents. Use when an agent repeats a mistake and you're deciding where the fix lives (design, tool limits, validators, evals, prompt, human review), giving an agent a way to prove its work, choosing what counts as proof, deciding how much it may do without approval, or reviewing agent output at volume. Cites 99 sourced claims.
 ---
 
 # Agent trust
@@ -28,12 +28,12 @@ Sources: "Verification closes the loop", "The verification skill".
 
 ### 2. Put the fix on the highest rung that holds
 
-A correction typed into one conversation helps one run. The environment is the agent's most durable memory (the codebase; for support, the knowledge base, macros and past replies), and agents copy whatever it shows them, workarounds included. So every repeated mistake becomes a constraint in the system or it spreads. Rungs, strongest first:
+A correction typed into one conversation helps one run. The environment is the agent's most durable memory (the codebase; for support, the knowledge base, macros and past replies), and agents copy whatever it shows them, workarounds included. So every repeated mistake becomes a constraint in the system or it spreads. Her 12-20 post: "whenever you find yourself correcting your agent, tell it to 'shift left'". She gave no gloss; this skill reads it as moving the catch to an earlier, cheaper stage. Rungs, strongest first:
 
 1. **Design** makes the mistake impossible. One paved path, where the shortest path is the right path. Coding: the architecture or data structure. Support: the tool itself, such as a refund tool that can't exceed the order total, or an action that doesn't exist without a verified identity. A design that needs escape hatches, or the same workaround repeated in many places, means this rung is the one that's wrong.
 2. **A hard check** whose error message names the fix. Coding: types, lint, CI. Support: a schema or validator on tool inputs and outputs, a guard that blocks the action and says why. Write the check before cleaning up old cases, because it stops the bleeding. If the pattern is already common, the check fails only when a change adds more.
 3. **A test.** Coding: a behavior test, property test or fuzzing. Support: an eval case built from the real failure.
-4. **Prose** last (a system-prompt rule, a doc, a skill), because nothing fails when the agent skips it. If a lesson needs judgment and has no structural form, make the instruction prominent and add an example of the failure.
+4. **Prose** last (a system-prompt rule, a doc, a skill), because nothing fails when the agent skips it. If a lesson needs judgment and has no structural form, make the instruction prominent and add an example of the failure. A comment that justifies a workaround is prose too: delete it with the workaround. In her Cursor timers story (11-14 talk), agents patched with `setTimeout` and wrote comments explaining why each quick fix was justified, and timers spread everywhere until the app's performance suffered.
 
 Human review is off this list. A reviewer who must catch the same mistake every time is the problem this step removes. A class of mistake counts once it has happened twice. Asking for the smallest or quickest change plants a bandaid the next agent copies, so let the fix reach the root cause even when that is more invasive.
 
@@ -57,7 +57,7 @@ Sources: "What counts as proof", "Formal verification".
 
 ### 4. Raise autonomy only when it is earned
 
-A loop you don't trust compounds bad work. Let an agent act alone only after all four hold:
+A loop you don't trust compounds bad work: "if your inner coding loop produces slop, then automating that loop just produces more slop" (11-14 talk). Let an agent act alone only after all four hold:
 
 - Someone did the task by hand, or watched the agent do it, so you know what good looks like.
 - The agent has the tools and signals a person would use.
@@ -74,7 +74,7 @@ Sources: "Loops, autonomy and review".
 
 Once an agent works at volume, review becomes **sampling**. You still taste the food, just not every dish.
 
-- Each day, scrutinize a sample of what the agent did, or have another agent scan every result for shortcuts and regressions.
+- Each day, scrutinize a sample of what the agent did, or have another agent scan every result for shortcuts and regressions. Her review "shrunk into looking at verification artifacts" (11-14 talk): videos, screenshots, diagrams, formal verification.
 - When the same mistake shows up across runs, fix the environment (step 2) instead of the one run. A one-off needs nothing.
 - Revert, correct, add the check. Keep the environment in a state you'd be happy to see copied, because the agent copies it.
 - Irreversible actions keep a person. Her pstack rule: "Always pause for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages." For a support agent every reply is a customer message, so replies are gated too, and so are refunds, closed accounts and deleted records. Her 10-03 remark is that where a result verifies, a one-way door can become a two-way door. This skill applies it to replies (her rule does not say this): the gate starts as a person approving drafts, and moves to sampling once replies verify.
