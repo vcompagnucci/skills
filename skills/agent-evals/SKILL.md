@@ -12,7 +12,8 @@ Most examples come from customer support, where this method was tested hardest, 
 ```
 First eval ever? 20 to 50 real cases with the expected end state from data or policy (discover.md "Where cases come from, in this order"), code checks
   on that state (evaluators.md "Pick the grader", "Known rules get code tests from day one"), several runs each in a reset sandbox (testing.md "The test
-  environment", "A stateful sandbox, reset for every trial"), then read every transcript (discover.md "Reading traces"). Judges, statistics, and panels come
+  environment", "A stateful sandbox, reset for every trial"), cases the agent must refuse or can't complete scored with a do-nothing agent (testing.md "Runs and
+  metrics", "Score a do-nothing agent"), then read every transcript (discover.md "Reading traces"). Judges, statistics, and panels come
   later. Done when every case's expected end state has a code check, every case ran in a reset sandbox, and every transcript carries a first-failure note or "no failure observed".
 Is there an agent yet?
 ├── No → references/discover.md, "Before reading anything" and "Where cases come from, in this order" only: use past tickets, logs or
@@ -40,15 +41,20 @@ Picking a model by a public benchmark or leaderboard score? → references/impro
 A decision model (a 0-to-1 failure score) as a judge? → references/judges.md, "A decision model as the judge"
 Shipping any change (prompt, model, tools), live or not? → references/testing.md, "Release gates"
 A score moved between versions, especially after a model change or on cases from public data or past issues? → references/testing.md,
-  "The test environment" (leaks, looked-up answers, training-data contamination) before references/statistics.md
+  "The test environment" (leaks, looked-up answers, training-data contamination), then references/improve.md, "Before the first change"
+  (public data, canary strings), before references/statistics.md
 Sharing results with stakeholders (a dashboard, a report, one number)? → references/testing.md, "Release gates"
 Computing an interval, sizing a sample, or comparing two versions? → references/statistics.md
-Simulated users, replaying real conversations, forecasting a version on live traffic? → references/simulation.md
+A failure rate from a judge on live traffic? → references/production.md, "Measure the rate" (which traces count), then references/statistics.md,
+  "Corrected production rate"
+Simulated users, replaying real conversations, forecasting a version on live traffic? → references/simulation.md; before a simulated rate goes in
+  a report, references/discover.md "Synthetic scenarios" and references/production.md "Outcomes, not satisfaction"
+Retrieval (RAG, search over a help center) or when the agent should abstain? → references/retrieval.md
 Red teaming the agent (injection, exfiltration, attack success rates)? → references/red-team.md
 Customer-facing agent? Before a check touches handoffs, language, sensitive data, tools and account state, multi-turn, policy, voice, or customers who are themselves AI agents → references/support-checks.md
 ```
 
-Open one reference at a time, and only the ones your branch names.
+Open every reference your branch names, in the order it names them, and no others. A branch names a second reference when the first holds only half the rule, so an answer from one of them misses the other half.
 
 ## Which source wins
 
