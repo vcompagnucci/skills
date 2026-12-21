@@ -15,6 +15,14 @@ Her frame is a **trust ladder**: low on it, you are stuck micromanaging. The run
 
 Run it whenever an agent got something wrong, or you want an agent to do more with less watching.
 
+When the question proposes a plan (a prompt rule, a cap, a time limit, a human gate, more agents), walk it the same way every time:
+
+1. Name the steps below, and the gardener's routine, that the situation touches.
+2. Hold the plan against every bullet and the **Done when** line of each step it touches, and name each check it fails in the step's own words. For step 4, list the four checks one by one, each marked met or missing.
+3. Answer each part of the plan by name: keep it, move it to a higher rung, or drop it, with the reason.
+
+An answer that paraphrases a step drops the checks the plan fails, and those are what the user needs to hear.
+
 ### 1. Close the loop first
 
 Ask: can the agent check its own result in the real system, the way a person would, and hand back an **artifact**? If it can't, build that before anything else. Verification is the limiting step. Every other improvement waits on it, and more agents without it produce unchecked work faster.
