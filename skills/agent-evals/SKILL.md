@@ -45,7 +45,8 @@ A score moved between versions, especially after a model change or on cases from
   (public data, canary strings), before references/statistics.md
 Sharing results with stakeholders (a dashboard, a report, one number)? → references/testing.md, "Release gates"
 Computing an interval, sizing a sample, or comparing two versions? → references/statistics.md
-A failure rate from a judge on live traffic? → references/production.md, "Measure the rate" (which traces count), then references/statistics.md,
+A failure rate from a judge on live traffic? → references/evaluators.md, "Label" and "Measure agreement", unless the judge's TPR and TNR come
+  from a held-out test split already; then references/production.md, "Measure the rate" (which traces count), then references/statistics.md,
   "Corrected production rate"
 Simulated users, replaying real conversations, forecasting a version on live traffic? → references/simulation.md; before a simulated rate goes in
   a report, references/discover.md "Synthetic scenarios" and references/production.md "Outcomes, not satisfaction"
