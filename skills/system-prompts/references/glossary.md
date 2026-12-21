@@ -29,7 +29,7 @@ Terms the references use in a source's own sense, one line each with the source 
 - **Consequential decision.** A decision whose answer could change the outcome, the only kind GPT-6 Astra is meant to stop and ask about; a product lists which ones count. (`openai-gpt-6-astra-launch`)
 - **Context anxiety.** A model hedging, refusing or wrapping up early because it believes its context window is running out. (`cognition-rebuilding-devin-sonnet-4-5`, `cursor-continually-improving-agent-harness`)
 - **Contrastive framing.** The "X, not Y" move that introduces an alternative the user never asked about; Codex's GPT-6 prompts ban it. (`codex-prompt-gpt-6-family`)
-- **Control token.** A trained token or phrase that triggers a specific model behavior only when written verbatim, such as gpt-live-1's `<|SpawnThinking|>`. (`openai-prompting-gpt-live`)
+- **Control token.** A trained token or phrase that triggers a specific model behavior only when written verbatim, such as gpt-live-1's `<|SpawnThinking|>` (gpt-live-1.1 takes plain-language handoffs). (`openai-prompting-gpt-live`)
 - **Core Mandates.** Gemini CLI's safety, security and agent-integrity rules, which a GEMINI.md can't override. (`gemini-cli-system-prompt-modern`)
 - **Decision complete.** Codex's bar for a plan that leaves no decisions to the implementer. (`codex-collaboration-modes`)
 - **Decision rule.** A stated test for a judgment call (when to search, ask, call a tool, keep iterating), used instead of ALWAYS or NEVER. (`openai-gpt-5-6-prompt-guidance`)
