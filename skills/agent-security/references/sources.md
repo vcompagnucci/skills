@@ -1,6 +1,6 @@
 # Sources
 
-336 sources read in full, 312 on 2026-10-06, 4 on 2026-10-15, 5 on 2026-11-01 and 15 on 2026-12-11: 98 from Anthropic (docs, engineering and research posts, the constitution, system cards from Opus 4.5 to Opus 5.5 and Sonnet 5.5, threat reports), 88 from OpenAI (docs, the Model Spec, the Guardrails library, the Agents SDK, cookbooks, system cards from Operator to GPT-6.1 Sol), 30 from Cognition (Devin and Windsurf docs, blog posts, release notes) and 120 from labs, standards bodies, support vendors, security researchers and incident reports, dated 2023-02-23 to 2026-12-11. Every one is listed by slug in `article-index.md`.
+337 sources read in full, 312 on 2026-10-06, 4 on 2026-10-15, 5 on 2026-11-01, 15 on 2026-12-11 and 1 on 2026-12-15: 98 from Anthropic (docs, engineering and research posts, the constitution, system cards from Opus 4.5 to Opus 5.5 and Sonnet 5.5, threat reports), 89 from OpenAI (docs, the Model Spec, the Guardrails library, the Agents SDK, cookbooks, system cards from Operator to GPT-6.1 Sol), 30 from Cognition (Devin and Windsurf docs, blog posts, release notes) and 120 from labs, standards bodies, support vendors, security researchers and incident reports, dated 2023-02-23 to 2026-12-11. Every one is listed by slug in `article-index.md`.
 
 ## How the claims were chosen
 
@@ -17,7 +17,7 @@ The updater checks these on the 1st and 15th of each month and opens a PR when s
 | Source | Last checked |
 |---|---|
 | OpenAI Model Spec (`openai/model_spec`) | `38fe813406f7` |
-| OpenAI Guardrails (`openai/openai-guardrails-python`) | `a59355304d1a` |
+| OpenAI Guardrails (`openai/openai-guardrails-python`) | `27f792996090` |
 | AgentDojo (`ethz-spylab/agentdojo`) | `089ed468cf3e` |
 | Simon Willison, prompt-injection tag | 2026-12-11 |
 | Embrace The Red (Johann Rehberger) | 2026-12-11 |
