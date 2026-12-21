@@ -8,7 +8,18 @@
 
 ## Finding references
 
-SKILL.md step 4 reads this when the photographer names a brand or page, or gave fewer than three references. Find published photos of the same kind and subject (a team page, a press portrait, a pet on a beach, a product) by photographers or brands known for photo craft: press kits, newsrooms, photographers' portfolios and editorial sites, at the highest resolution offered. A brand or page the photographer names counts as their reference, so import its photos, from its press kit when it has one.
+SKILL.md step 4 reads this when the photographer names a brand or page, or gave fewer than three references. Find published photos of the same kind and subject (a team page, a press portrait, a pet on a beach, a product) by photographers or brands known for photo craft: press kits, newsrooms, photographers' portfolios and editorial sites, at the highest resolution offered. A brand, page or person the photographer names counts as their reference. Build its style card first (A named style, below), then import the 3 or more photos of the project's kind and subject that best show the card, from its press kit when it has one.
+
+## A named style
+
+Read this when the photographer names a brand or person whose style they want ("like Apple's photos") and sends no photo of theirs. Their style is what repeats across their published work, so one photo is not enough: it mixes the style with that shoot's light and subject. The method is Emil Kowalski's `emil-borrow-a-brain` skill run on photos instead of writing (load it when it is installed, and run only the four phases below). It builds a cited style card, never a skill, and installs nothing. Added on 2026-12-07.
+
+1. **Scope.** The corpus is every photo of the project's kind and subject in their portfolio, press kit or campaign archive (their portraits for a portrait project), plus what they published on how they shoot and edit. Count it before collecting. Over 100, collect the 100 latest and name both counts in the reply.
+2. **Collect.** List every item with its URL, and the count, in `proceso-notas/estilos/<name>/`. The images go to `work/estilos/<name>/`.
+3. **Extract.** One note per photo with the traits step 4 measures (the Tolerances rows below), read in batches by subagents ([speed.md](speed.md) > Agent time).
+4. **Cluster** the notes into the card only, `proceso-notas/estilos/<name>/estilo.md`, each trait citing the photos it comes from.
+
+Done when the card exists. Step 4 then imports the 3 or more corpus photos that best show the card as the project's references.
 
 ## Building a style
 
