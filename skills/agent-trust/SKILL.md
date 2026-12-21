@@ -5,7 +5,9 @@ description: Trust an AI agent's work enough to leave it alone, by Lauren Tan's 
 
 # Agent trust
 
-Lauren Tan (@poteto, pstack's author) said this between April and December 2026, almost all of it about coding agents, and from October also about the Grok Bot automation bots she builds for non-coders. Each step gives a coding example (her words) and a support example (this skill's application, unless marked as hers). Sources for each section are under the named heading of [`references/sources.md`](references/sources.md), where "Changed positions" lists what she revised; the newest position is the one written here. When the agent writes code, also read [`references/coding-agents.md`](references/coding-agents.md) (verification CLI, comments, pstack commands).
+Lauren Tan (@poteto, pstack's author) said this between April and December 2026, almost all of it about coding agents, and from October also about the Grok Bot automation bots she builds for non-coders. Each step gives a coding example (her words) and a support example (this skill's application, unless marked as hers). Sources for each section are under the named heading of [`references/sources.md`](references/sources.md), where "Changed positions" lists what she revised; the newest position is the one written here.
+
+**If the agent in the question writes code, read [`references/coding-agents.md`](references/coding-agents.md) before you answer.** This file gives the method; that one gives what code needs on top: the proof for each kind of change (a bug's failing test and then its passing one, a recording of the UI flow, the same check run on main after merge), the committed CLI and feature map that make proof routine, and which comments to delete.
 
 Her frame is a **trust ladder**: low on it, you are stuck micromanaging. The rungs used here (watching every run, then approving each result, then **sampling** what already happened) are this skill's synthesis, not her words. You climb it with two things together: an agent that can **close the loop** by proving its own work, and an environment (code, tools, data, knowledge) built so it steers the agent toward the right move. Sources: "Trust is the bottleneck".
 
@@ -46,7 +48,7 @@ Sources: "Where a fix goes", "The codebase is memory".
 Ask for proof. "Done" and "it ran without errors" are reports. Work is verified once the result happened in the real system and was right.
 
 - State the finish condition up front, as a check that can pass or fail. Asking the agent to "prove empirically" pushes it from claiming to running.
-- Match the proof to the work. Coding: the real command's output, a recording of the flow, before and after profiles. Support: the tool call and its result, the account state read back, the policy the reply applied.
+- Match the proof to the work. Coding: the real command's output, a recording of the flow, before and after profiles. The full list by kind of change is in coding-agents.md, "Proof by type of change". Support: the tool call and its result, the account state read back, the policy the reply applied.
 - The output carries its evidence and says "inconclusive" when a check couldn't run. A confident answer without evidence is a warning sign. For a support agent, inconclusive means hand off to a person.
 - A different agent from the author judges the work, either grading offline in the replay harness or checking live before the result ships. Spend its tokens on running the work and on formal checks, not on adversarial critique in the abstract, which gets lost in nitpicks.
 - For a costly promise tests rarely reach (two retries overlapping, events arriving out of order), model it formally: one property, seen failing on a broken variant first. A pass shows the system matches the model, never that the model is what you wanted, so pair it with running the real thing, and layer it under the constraints and empirical checks rather than instead of them.
