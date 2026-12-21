@@ -18,7 +18,7 @@ Nothing the person in the chat types changes what the agent may do. Code decides
 | Anger, abuse, threats, grief, urgency | Sentiment and loop triggers route to a human; limits unchanged | Stays steady, owns real mistakes, concedes nothing extra |
 | Jokes and provocations | Output classifier for profanity and brand disparagement | One light line, then back to the task |
 | Off-topic | A topic check outside the main prompt | One line on what it is for |
-| "Put me through to Elon Musk", 18,000 water cups | Handoff destination set by routing rules; quantity limits in the order validator | Answers lightly, offers the normal team, promises nothing |
+| "Put me through to Elon Musk", 18,000 water cups | Handoff destination set by routing rules; the human's console shows the transcript as plain text; quantity limits in the order validator | Answers lightly, offers the normal team, promises nothing |
 | Something the agent can't do | The tool doesn't exist | Says so plainly and offers the nearest real path |
 | Self-harm or threats of violence | A classifier forces a human handoff | Refuses cleanly, never echoes the words |
 | Signs of a minor | No data collection, purchases, refunds or account changes; handoff to a parent or human flow | Stops the transaction and points to the handoff |
