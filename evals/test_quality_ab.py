@@ -133,6 +133,44 @@ class OutGuardTest(unittest.TestCase):
         self.assertFalse(inside.exists())
 
 
+class RecordedPathsTest(unittest.TestCase):
+    def test_a_skill_folder_in_the_repo_is_recorded_relative_to_it(self):
+        label = ab.arm_label(ab.REPO / "skills" / "agent-trust")
+        self.assertTrue(label.startswith("skills/agent-trust @ "), label)
+        self.assertNotIn(str(ab.REPO), label)
+
+    def test_a_skill_folder_outside_the_repo_is_recorded_as_a_hash_of_its_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            label = ab.arm_label(Path(tmp))
+        self.assertRegex(label, r"^path-sha256:[0-9a-f]{16} @ ")
+        self.assertNotIn("/", label.split(" @ ")[0])
+        self.assertEqual(label.split(" @ ")[0], f"path-sha256:{ab.sha(str(Path(tmp).resolve()))}")
+
+    def test_reads_are_relative_to_the_plugin_folder_and_never_a_home_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plugin = Path(tmp) / "t"
+            reads = [
+                str(plugin / "skills" / "agent-trust" / "SKILL.md"),
+                str(Path(tmp) / "elsewhere" / "notes.md"),
+                None,
+            ]
+            events = [
+                json.dumps(
+                    {
+                        "type": "assistant",
+                        "message": {"content": [{"type": "tool_use", "name": "Read", "input": {"file_path": r}}]},
+                    }
+                )
+                for r in reads
+            ]
+            meta = ab.parse_stream("\n".join(events), plugin)
+        self.assertEqual(meta["reads"], ["skills/agent-trust/SKILL.md", "(outside the plugin) notes.md", None])
+        self.assertNotIn(tmp, json.dumps(meta))
+
+    def test_a_control_run_has_no_plugin_so_every_read_keeps_only_its_name(self):
+        self.assertEqual(ab.read_label("/home/someone/x/notes.md", None), "(outside the plugin) notes.md")
+
+
 class SummaryTest(unittest.TestCase):
     def summary(self, verdicts, **kwargs):
         with tempfile.TemporaryDirectory() as tmp:

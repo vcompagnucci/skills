@@ -21,6 +21,13 @@ Results go to `--out`, which must be outside the repo: a path inside it (a `..` 
 before anything runs. Rerunning a command skips every answer and verdict that already exists. A folder whose answers
 were made for other questions or by another judge prompt refuses the rerun, so use a new `--out`.
 
+`arms.json` names the treatment and control as a path relative to the repo (`skills/agent-trust`), or, for a folder
+outside the repo, `path-sha256:` and a 16-hex SHA-256 prefix of its path, each with its git state. The `reads` list in
+`<arm><trial>.json` is relative to the skill's plugin folder. The raw `claude -p` transcripts (`<arm><trial>.jsonl`)
+are kept, because they are what you debug a run with, and **they contain local paths** (the home folder, the plugin
+and scratch folders, the memory folder) and the answers in full. They must stay outside the repo and out of anything
+shared as is; the `--out` guard is what keeps them out of the repo.
+
 ## Rubric items hit, and the length gate
 
 The same judge call that scores each answer also lists the rubric items it fully meets (`a_met` and `b_met`, 1-based;
@@ -36,8 +43,9 @@ better". `compare` prints the same flag.
 ## Options
 
 - `--questions DIR` loads `DIR/<skill>.json` instead of `evals/quality/questions/`, so a held-out set kept outside
-  the repo can be scored. `--all` then runs the skills that have a file in `DIR`. `arms.json` records the SHA-256 of the
-  question file's path (`questions_path_sha256`) and of its content (`questions_sha256`), not the questions or the path.
+  the repo can be scored. `--all` then runs the skills that have a file in `DIR`. `arms.json` records a SHA-256 prefix
+  (16 hex) of the question file's path (`questions_path_sha256`) and of its content (`questions_sha256`), not the
+  questions or the path.
 - `--k N` is the number of trials per arm and question (default 2). `--concurrency N` is how many `claude -p` run at a
   time (default 2). The load gate still applies: above a 1-minute load of 20 at most 2 run, above 25 none start.
 - `--ids a b` (or `a,b`) runs only those questions. An id that matches no question is an error.

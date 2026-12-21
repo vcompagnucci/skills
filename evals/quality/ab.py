@@ -156,7 +156,23 @@ def answer_cmd(skill: str, question: str, plugin: Path | None) -> list[str]:
     return [*BASE, prompt, "--model", ANSWER_MODEL, *tools, "--output-format", "stream-json", "--verbose"]
 
 
-def parse_stream(text: str) -> dict:
+def inside(path: str | Path, root: Path) -> Path | None:
+    """The path relative to root, or None when it is not inside root."""
+    try:
+        return Path(path).resolve().relative_to(root.resolve())
+    except ValueError:
+        return None
+
+
+def read_label(path: str | None, plugin: Path | None) -> str | None:
+    """A file a run read, relative to its plugin folder; a file elsewhere keeps only its name, never a home path."""
+    if not path:
+        return path
+    rel = inside(path, plugin) if plugin else None
+    return str(rel) if rel else f"(outside the plugin) {Path(path).name}"
+
+
+def parse_stream(text: str, plugin: Path | None = None) -> dict:
     meta = {"model": None, "skill_calls": [], "reads": [], "text": "", "is_error": True, "cost_usd": None}
     for line in text.splitlines():
         try:
@@ -170,7 +186,7 @@ def parse_stream(text: str) -> dict:
                 if block.get("type") == "tool_use" and block.get("name") == "Skill":
                     meta["skill_calls"].append(block.get("input", {}).get("skill"))
                 elif block.get("type") == "tool_use" and block.get("name") == "Read":
-                    meta["reads"].append(block.get("input", {}).get("file_path"))
+                    meta["reads"].append(read_label(block.get("input", {}).get("file_path"), plugin))
         elif ev.get("type") == "result":
             meta.update(
                 text=ev.get("result") or "", is_error=ev.get("is_error", True), cost_usd=ev.get("total_cost_usd")
@@ -188,7 +204,7 @@ def run_answer(job: tuple) -> str:
     md.parent.mkdir(parents=True, exist_ok=True)
     p = run_claude(answer_cmd(skill, q["question"], plugin), desk)
     md.with_suffix(".jsonl").write_text(p.stdout)
-    meta = parse_stream(p.stdout)
+    meta = parse_stream(p.stdout, plugin)
     text = meta.pop("text")
     md.with_suffix(".json").write_text(json.dumps(meta, indent=1))
     if meta["is_error"] or not text.strip():
@@ -276,6 +292,12 @@ def run_judge(job: tuple) -> str:
     return "unreachable"
 
 
+def arm_label(path: Path) -> str:
+    """How arms.json names a skill folder: relative to the repo when inside it, else a hash of its path. Never absolute."""
+    rel = inside(path, REPO)
+    return f"{rel} @ {git_state(path)}" if rel else f"path-sha256:{sha(str(path.resolve()))} @ {git_state(path)}"
+
+
 def git_state(path: Path) -> str:
     try:
         sha = subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()  # noqa: S607
@@ -322,8 +344,8 @@ def cmd_run(args: argparse.Namespace) -> None:
         treat_src = Path(args.treatment.replace("{skill}", skill)) if args.treatment else REPO / "skills" / skill
         ctrl_src = None if args.control == "none" else Path(args.control.replace("{skill}", skill))
         arms = {
-            "treatment": f"{treat_src} @ {git_state(treat_src)}",
-            "control": "none" if ctrl_src is None else f"{ctrl_src} @ {git_state(ctrl_src)}",
+            "treatment": arm_label(treat_src),
+            "control": "none" if ctrl_src is None else arm_label(ctrl_src),
             "k": args.k,
             "answer_model": ANSWER_MODEL,
             "judge_model": JUDGE_MODEL,
