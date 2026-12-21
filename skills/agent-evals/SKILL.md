@@ -1,11 +1,11 @@
 ---
 name: agent-evals
-description: Evals for any AI agent (coding, browser, data, assistant or customer-facing). Use when writing test cases, reading traces for failure modes, building or validating an LLM judge, grading tool calls and account state, scoring retrieval and abstention, improving the agent against the eval, gating a release, checking a score that jumped for leaks or training-data contamination, auditing an eval setup, measuring a live agent, simulating users, red-teaming, or sizing samples and comparing versions. Cites 159 source links.
+description: Evals for any AI agent (coding, browser, data, assistant or customer-facing). Use when writing test cases, reading traces for failure modes, building or validating an LLM judge or a decision model, grading tool calls and account state, scoring retrieval and abstention, improving the agent against the eval, gating a release, checking a score that jumped for leaks or training-data contamination, vetting a public benchmark, auditing an eval setup, measuring a live agent, simulating users, red-teaming, or sizing samples and comparing versions. Cites 161 source links.
 ---
 
 # Agent evals
 
-Most examples come from customer support, where this method was tested hardest, and the rules hold for coding, browser, data and assistant agents too. It merges Hamel Husain and Shreya Shankar's method with what labs, eval vendors and support teams published up to early December 2026.
+Most examples come from customer support, where this method was tested hardest, and the rules hold for coding, browser, data and assistant agents too. It merges Hamel Husain and Shreya Shankar's method with what labs, eval vendors and support teams published up to mid-December 2026.
 
 ## Where are you?
 
@@ -36,6 +36,8 @@ Jumping in at a specific task?
 Inheriting an eval setup, or unsure you can trust it? → references/audit.md first
 Improving the agent against the eval (what to fix first, prompt or tool or harness, an automated prompt optimizer such as GEPA,
   keep or revert, when to stop, cutting cost, comparing models on accuracy and cost)? → references/improve.md
+Picking a model by a public benchmark or leaderboard score? → references/improve.md, "Before the first change"
+A decision model (a 0-to-1 failure score) as a judge? → references/judges.md, "A decision model as the judge"
 Shipping any change (prompt, model, tools), live or not? → references/testing.md, "Release gates"
 A score moved between versions, especially after a model change or on cases from public data or past issues? → references/testing.md,
   "The test environment" (leaks, looked-up answers, training-data contamination) before references/statistics.md
