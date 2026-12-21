@@ -77,6 +77,7 @@ if [ $# -eq 0 ]; then
   steps+=("skills lint::$(line python3 -I .claude/lint_skills.py)")
   steps+=("lint tests::$(line python3 -I .claude/test_lint_skills.py)")
   steps+=("trigger runner tests::$(line python3 -I evals/test_run_triggers.py)")
+  steps+=("quality eval tests::$(line python3 -I evals/test_quality_ab.py)")
   steps+=("hig_page tests::$(line python3 -I skills/apple-hig/scripts/tests/test_hig_page.py)")
   steps+=("photo_guard tests::$(line python3 -I skills/photo-retouch/scripts/tests/test_photo_guard.py)")
   # The packages of the photo-retouch template (numpy, scipy, opencv, ...) come with `uv sync --frozen`, as the `photo` group.
