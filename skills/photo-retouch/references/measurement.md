@@ -12,7 +12,7 @@ SKILL.md step 4 reads this when the photographer names a brand or page, or gave 
 
 ## A named style
 
-Read this when the photographer names a brand or person whose style they want ("like Apple's photos") and sends no photo of theirs. Their style is what repeats across their published work, so one photo is not enough: it mixes the style with that shoot's light and subject. The method is Emil Kowalski's `emil-borrow-a-brain` skill run on photos instead of writing (load it when it is installed, and run only the four phases below). It builds a cited style card, never a skill, and installs nothing. Added on 2026-12-07.
+Read this when the photographer names a brand or person whose style they want ("like Apple's photos") and sends no photo of theirs. Their style is what repeats across their published work. One photo of theirs mixes the style with that shoot's light and subject, so the card reads many. The method is Emil Kowalski's `emil-borrow-a-brain` skill run on photos instead of writing (load it when it is installed, and run only the four phases below). It builds a cited style card, never a skill, and installs nothing. Added on 2026-12-07.
 
 1. **Scope.** The corpus is every photo of the project's kind and subject in their portfolio, press kit or campaign archive (their portraits for a portrait project), plus what they published on how they shoot and edit. Count it before collecting. Over 100, collect the 100 latest and name both counts in the reply.
 2. **Collect.** List every item with its URL, and the count, in `proceso-notas/estilos/<name>/`. The images go to `work/estilos/<name>/`.
