@@ -8,4 +8,4 @@ The MIT license in [LICENSE](./LICENSE) covers this repository except for the tw
 
 ## evals-skills (Apache-2.0)
 
-`skills/agent-evals` adapts and condenses [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) by Shreya Shankar and Hamel Husain, at commit `80d5f7b`, which is licensed under the Apache License 2.0. It is not the original, and it has been changed. The license text is in [`LICENSES/Apache-2.0.txt`](./LICENSES/Apache-2.0.txt). The upstream repository ships no NOTICE file.
+`skills/agent-evals` adapts and condenses [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) by Shreya Shankar and Hamel Husain, at commit `9122f42`, which is licensed under the Apache License 2.0. It is not the original, and it has been changed. The license text is in [`LICENSES/Apache-2.0.txt`](./LICENSES/Apache-2.0.txt). The upstream repository ships no NOTICE file.

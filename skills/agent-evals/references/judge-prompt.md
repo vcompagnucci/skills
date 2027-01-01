@@ -19,7 +19,7 @@ Fill this in for one failure mode. Keep the structure and change the content.
     Example 2. <clear pass>
     Example 3. <borderline, e.g. a hedged claim that is still a claim>
 
-Enforce the JSON with the provider's structured output as well as the prompt. A parser that guesses at free text is part of the judge and changes its measured agreement. Name the first key "evidence", never "reasoning": on current Claude models a reasoning field in JSON can trigger a `reasoning_extraction` refusal (system-prompts, voice-and-output.md "Formatting for the surface").
+Enforce the JSON with the provider's structured output as well as the prompt. Read a verdict only from a response that ended normally (`end_turn` on Claude). A cut-off, refused, or `schema_enforcement_failed` response has no verdict, even when its partial JSON says "pass": count it as a judge error. A parser that guesses at free text is part of the judge and changes its measured agreement. Name the first key "evidence", never "reasoning": on current Claude models a reasoning field in JSON can trigger a `reasoning_extraction` refusal (system-prompts, voice-and-output.md "Formatting for the surface").
 
 ## Keep the label about the transcript
 
