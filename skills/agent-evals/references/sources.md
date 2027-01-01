@@ -4,7 +4,7 @@ Checked on 2026-11-01, on 2026-10-15 for cartwheel-homeworks, on 2027-01-01 for 
 
 ## Adapted with attribution (Apache-2.0)
 
-- [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) at commit `9122f42` (2027-01-01), by Hamel Husain and Shreya Shankar: error discovery, code evaluators, judge prompts, judge validation, synthetic data, RAG evaluation, eval audits. Licensed under the Apache License 2.0. This skill adapts and condenses its method. It is not the original. Its review loop (2026-12-31) replaced background scans that favored recall with suggestions on request, and cluster sampling with a random sample plus slices. The FAQ's sampling answers, which still suggest clustering, are older (2026-09-01) and lost.
+- [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) at commit `9122f42` (2027-01-01), by Hamel Husain and Shreya Shankar: error discovery, code evaluators, judge prompts, judge validation, synthetic data, RAG evaluation, eval audits. Licensed under the Apache License 2.0. This skill adapts and condenses its method. It is not the original. Its error discovery workflow (2026-12-31) replaced cluster sampling with a random sample plus slices, adopted here. It also replaced background scans that favored recall with suggestions on request, not adopted: review-app.md keeps the earlier scan. The FAQ's sampling answers, which still suggest clustering, are older (2026-09-01) and lost.
 
 ## Ideas and numbers, in our own words
 
