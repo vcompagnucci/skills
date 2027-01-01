@@ -1,9 +1,10 @@
 # Review app
 
-Build a small local app (Python standard-library server plus one HTML page) before reading traces. Raw JSON and spreadsheets make reviewers miss failures.
+Reuse the team's review app if one exists. Otherwise build a small local app (Python standard-library server plus one HTML page) before reading traces. Raw JSON and spreadsheets make reviewers miss failures.
 
 - Group traces by session and show each conversation in order, with every tool call and its result in one container next to the reply that relies on it.
-- Render natively: markdown as HTML, JSON pretty-printed and collapsible, amounts and ids in bold. Collapse long tool results and repeated boilerplate but never hide them. Mute only content identical across records, never a whole role. Tool results and system messages hold bugs too. Strip raw HTML and remote images from model output.
+- Render natively: markdown as HTML, JSON pretty-printed and collapsible, amounts and ids in bold. Collapse long tool results and repeated boilerplate but never hide them, and keep a tool's error or outcome visible while its result is collapsed. Mute only content identical across records, never a whole role. Tool results and system messages hold bugs too. Strip raw HTML and remote images from model output.
+- **Leave benchmark grades out of the app, the sampling, and the analysis.** They tell the reviewer what to find, and they are often wrong.
 - Open coding takes free-text notes only, anchored to highlighted text. No dropdowns or labels until the modes exist. Then add a view with one Pass or Fail per trace and mode.
 - Keys: 1 Pass, 2 Fail, D defer, arrows to move. Show reviewed versus remaining. Save every change to disk.
 - Agent suggestions look different from human notes and each one needs accept or dismiss.

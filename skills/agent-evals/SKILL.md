@@ -5,7 +5,7 @@ description: Evals for any AI agent (coding, browser, data, assistant or custome
 
 # Agent evals
 
-Most examples come from customer support, where this method was tested hardest, and the rules hold for coding, browser, data and assistant agents too. It merges Hamel Husain and Shreya Shankar's method with what labs, eval vendors and support teams published up to mid-December 2026.
+Most examples come from customer support, where this method was tested hardest, and the rules hold for coding, browser, data and assistant agents too. It merges Hamel Husain and Shreya Shankar's method with what labs, eval vendors and support teams published up to late December 2026.
 
 ## Where are you?
 
